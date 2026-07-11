@@ -7,3 +7,5 @@
   --color-casered: #B94A3E;
   --color-teal: #2E8B84;
 }
+
+@keyframes fadein { from { opacity: 0 } to { opacity: 1 } }
