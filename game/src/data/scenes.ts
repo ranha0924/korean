@@ -1,3 +1,4 @@
+import { decompose } from '../lib/hangul'
 import type { CaseData, SceneLine, Sprite } from './types'
 import { SPEAKER } from './types'
 
@@ -5,26 +6,35 @@ export type Phase5 = 'intro' | 'inspect' | 'deduce' | 'transfer' | 'verdict'
 
 const L = (line: string, sprite: Sprite): SceneLine => ({ speaker: SPEAKER, line, sprite })
 
+/** 마지막 글자의 받침 유무로 조사를 고른다: josa('국물','이라는','라는') → '이라는' */
+export function josa(word: string, withJong: string, withoutJong: string): string {
+  try {
+    return decompose(word[word.length - 1]).jong ? withJong : withoutJong
+  } catch {
+    return withJong // 비완성형 글자는 데이터에 없음 — 안전 기본값
+  }
+}
+
 export function defaultScenes(c: CaseData, transferWord: string): Record<Phase5, SceneLine[]> {
   const tgt = c.evidence.targetJamo
   const trg = c.evidence.triggerJamo
   return {
     intro: [
-      L(`탐정님, 신고가 들어왔어요. '${c.word}'라는 단어인데… 소리가 글자와 다르대요.`, 'idle'),
+      L(`탐정님, 신고가 들어왔어요. '${c.word}'${josa(c.word, '이라는', '라는')} 단어인데… 소리가 글자와 다르대요.`, 'idle'),
       L(`단어를 눌러서 수상한 부분을 찾아볼까요?`, 'thinking'),
     ],
     inspect: [
-      L(`받침 ${tgt} 바로 뒤에… 비음 ${trg}이(가) 있네요. 수상한데요?`, 'thinking'),
+      L(`받침 ${tgt} 바로 뒤에… 비음 ${trg}이 있네요. 수상한데요?`, 'thinking'),
       L(`그럼 이 단어, 실제로는 어떻게 소리 날까요? 받침을 직접 맞춰 보세요.`, 'idle'),
     ],
     deduce: [
       L(`맞아요! 그럼 정리해 보죠. ${c.deduce.question}`, 'thinking'),
     ],
     transfer: [
-      L(`규칙이 정말 맞다면, 처음 보는 단어도 설명돼야겠죠? '${transferWord}'는요?`, 'thinking'),
+      L(`규칙이 정말 맞다면, 처음 보는 단어도 설명돼야겠죠? '${transferWord}'${josa(transferWord, '은요', '는요')}?`, 'thinking'),
     ],
     verdict: [
-      L(`사건 종결! 범인은 ${c.ruleName}(${c.clause})이었어요.`, 'smile'),
+      L(`사건 종결! 범인은 ${c.ruleName}${josa(c.ruleName, '이었어요', '였어요')}. (${c.clause})`, 'smile'),
     ],
   }
 }
