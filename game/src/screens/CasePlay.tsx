@@ -51,36 +51,47 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
 
   return (
     <SpriteStage sprite={sprite}>
-      <header className="flex items-center justify-between text-ivory/80">
-        <button onClick={onExit} className="text-sm">← 수사 본부</button>
-        <div className="font-mono text-xs tracking-widest">CASE {c.id.toUpperCase()}</div>
+      {/* 상단 바 */}
+      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 md:px-8">
+        <button
+          onClick={onExit}
+          className="rounded-full bg-navy/45 px-3.5 py-1.5 text-sm text-ivory/85 ring-1 ring-white/10 backdrop-blur transition hover:bg-navy/70 hover:text-ivory"
+        >
+          ← 수사 본부
+        </button>
+        <div className="rounded-full bg-navy/45 px-3.5 py-1.5 font-mono text-xs tracking-[0.3em] text-ivory/70 ring-1 ring-white/10 backdrop-blur">
+          사건 {c.id.split('-').pop()}
+        </div>
       </header>
 
-      <main className="my-4 flex-1 space-y-4">
-        {(s.phase === 'inspect' || s.phase === 'predict' || s.phase === 'deduce') && (
-          <WordInspect word={c.word} found={s.found} evidence={c.evidence}
-            onTap={(syllable, role, jamo) => dispatch({ type: 'TAP_JAMO', syllable, role, jamo })} />
-        )}
-        {s.phase === 'predict' && (
-          <PredictBuilder spec={c.predict} lastWrong={s.predictWrong}
-            onPick={(jamo) => dispatch({ type: 'PREDICT_PICK', jamo })}
-            onOpenChoices={() => { dispatch({ type: 'OPEN_CHOICES' }); setShowChoices(true) }} />
-        )}
-        {s.phase === 'deduce' && (
-          <DeducePanel question={c.deduce.question} lastWrong={s.deduceWrong}
-            onPick={(jamo) => dispatch({ type: 'DEDUCE_PICK', jamo })} />
-        )}
-        {s.phase === 'transfer' && (
-          <PredictBuilder spec={transfer.predict} lastWrong={0}
-            onPick={(jamo) => dispatch({ type: 'TRANSFER_PICK', jamo })} />
-        )}
-        {s.phase === 'verdict' && (
-          <VerdictCard c={c} badges={badges} transferDone={s.transferDone} onNext={onExit} />
-        )}
-      </main>
+      {/* 퍼즐 무대 — 우측 정렬, 하단 대화 바 위 */}
+      <div className="absolute inset-0 z-10 flex items-start justify-center overflow-y-auto px-4 pb-[33dvh] pt-20 md:items-center md:justify-end md:px-0 md:pr-[7vw]">
+        <div key={s.phase} className="w-full max-w-md space-y-3 animate-[riseup_.3s_ease-out]">
+          {(s.phase === 'inspect' || s.phase === 'predict' || s.phase === 'deduce') && (
+            <WordInspect word={c.word} found={s.found} evidence={c.evidence}
+              onTap={(syllable, role, jamo) => dispatch({ type: 'TAP_JAMO', syllable, role, jamo })} />
+          )}
+          {s.phase === 'predict' && (
+            <PredictBuilder spec={c.predict} lastWrong={s.predictWrong}
+              onPick={(jamo) => dispatch({ type: 'PREDICT_PICK', jamo })}
+              onOpenChoices={() => { dispatch({ type: 'OPEN_CHOICES' }); setShowChoices(true) }} />
+          )}
+          {s.phase === 'deduce' && (
+            <DeducePanel question={c.deduce.question} lastWrong={s.deduceWrong}
+              onPick={(jamo) => dispatch({ type: 'DEDUCE_PICK', jamo })} />
+          )}
+          {s.phase === 'transfer' && (
+            <PredictBuilder spec={transfer.predict} lastWrong={0}
+              onPick={(jamo) => dispatch({ type: 'TRANSFER_PICK', jamo })} />
+          )}
+          {s.phase === 'verdict' && (
+            <VerdictCard c={c} badges={badges} transferDone={s.transferDone} onNext={onExit} />
+          )}
+        </div>
+      </div>
 
-      {/* 대화창은 한 번에 정확히 1개: 리액션이 있으면 리액션, 없으면 국면 안내. key로 리마운트 리셋. */}
-      <footer>
+      {/* 대화 바 — 하단 풀폭. 한 번에 정확히 1개: 리액션 우선, 없으면 국면 안내. key로 리마운트 리셋. */}
+      <div className="absolute inset-x-0 bottom-0 z-20 px-3 pb-3 md:px-6 md:pb-5">
         {s.reaction && s.phase !== 'verdict' ? (
           <DialogueBox
             key={`r-${s.reaction}-${s.predictWrong + s.deduceWrong + s.transferWrong}`}
@@ -88,6 +99,8 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
         ) : s.phase === 'intro' ? (
           <DialogueBox key="intro" lines={scenes.intro} onSpriteChange={setSprite}
             onAllDone={() => dispatch({ type: 'DIALOGUE_DONE' })} />
+        ) : s.phase === 'inspect' ? (
+          <DialogueBox key="inspecthint" lines={scenes.inspectHint} onSpriteChange={setSprite} onAllDone={() => {}} />
         ) : s.phase === 'predict' ? (
           <DialogueBox key="inspect" lines={scenes.inspect} onSpriteChange={setSprite} onAllDone={() => {}} />
         ) : s.phase === 'deduce' ? (
@@ -95,7 +108,7 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
         ) : s.phase === 'transfer' ? (
           <DialogueBox key="transfer" lines={scenes.transfer} onSpriteChange={setSprite} onAllDone={() => {}} />
         ) : null}
-      </footer>
+      </div>
 
       {showChoices && (
         <ChoiceModal choices={c.choices}

@@ -12,8 +12,8 @@ export function WordInspect({ word, found, evidence, onTap }: Props) {
   const syllables = [...word]
   const bothFound = found.target && found.trigger
   return (
-    <div className="relative rounded-xl bg-ivory p-6 text-navy shadow-lg">
-      <div className="mb-1 text-xs font-bold tracking-widest text-casered">사건 현장</div>
+    <div className="relative rounded-xl bg-ivory p-5 text-navy shadow-lg">
+      <div className="mb-1 text-xs font-bold tracking-widest text-[#9E3D32]">사건 현장</div>
       <div className="flex justify-center gap-6">
         {syllables.map((syl, i) => {
           const { cho, jung, jong } = decompose(syl)
@@ -41,7 +41,7 @@ export function WordInspect({ word, found, evidence, onTap }: Props) {
                       {chip.jamo}
                     </button>
                   ) : (
-                    <span key={k} className="px-2 py-1 text-lg text-navy/30">{jung}</span>
+                    <span key={k} className="px-1 text-base text-navy/35 self-end pb-1">{jung}</span>
                   ),
                 )}
               </div>
@@ -50,7 +50,7 @@ export function WordInspect({ word, found, evidence, onTap }: Props) {
         })}
       </div>
       {bothFound && (
-        <div className="mt-4 border-t-2 border-dashed border-casered pt-2 text-center text-sm font-bold text-casered">
+        <div className="mt-4 border-t-2 border-dashed border-casered pt-2 text-center text-sm font-bold text-[#9E3D32]">
           🔍 결정적 단서 — 받침 {evidence.targetJamo} 뒤에 비음 {evidence.triggerJamo}
         </div>
       )}

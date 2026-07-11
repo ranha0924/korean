@@ -2,7 +2,7 @@ import { decompose } from '../lib/hangul'
 import type { CaseData, SceneLine, Sprite } from './types'
 import { SPEAKER } from './types'
 
-export type Phase5 = 'intro' | 'inspect' | 'deduce' | 'transfer' | 'verdict'
+export type Phase5 = 'intro' | 'inspect' | 'inspectHint' | 'deduce' | 'transfer' | 'verdict'
 
 const L = (line: string, sprite: Sprite): SceneLine => ({ speaker: SPEAKER, line, sprite })
 
@@ -27,9 +27,8 @@ export function defaultScenes(c: CaseData, transferWord: string): Record<Phase5,
       L(`받침 ${tgt} 바로 뒤에… 비음 ${trg}이 있네요. 수상한데요?`, 'thinking'),
       L(`그럼 이 단어, 실제로는 어떻게 소리 날까요? 받침을 직접 맞춰 보세요.`, 'idle'),
     ],
-    deduce: [
-      L(`맞아요! 그럼 정리해 보죠. ${c.deduce.question}`, 'thinking'),
-    ],
+    inspectHint: [L('단어에서 수상한 소리 두 개를 찾아 눌러 보세요. 받침과, 바로 뒤 음절의 첫소리예요.', 'thinking')],
+    deduce: [L('좋아요. 찾은 단서로 정리해 볼까요?', 'thinking')],
     transfer: [
       L(`규칙이 정말 맞다면, 처음 보는 단어도 설명돼야겠죠? '${transferWord}'${josa(transferWord, '은요', '는요')}?`, 'thinking'),
     ],
