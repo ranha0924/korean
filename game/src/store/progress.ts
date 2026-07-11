@@ -17,7 +17,7 @@ export const useProgress = create<ProgressState>()(
       streak: null,
       recordCase: (id, badges, transfer, today) =>
         set((s) => ({
-          solved: { ...s.solved, [id]: { badges, at: today } },
+          solved: { ...s.solved, [id]: { badges: Math.max(badges, s.solved[id]?.badges ?? 0), at: today } },
           rule: {
             transferAttempts: s.rule.transferAttempts + transfer.attempts,
             transferCorrect: s.rule.transferCorrect + transfer.correct,
