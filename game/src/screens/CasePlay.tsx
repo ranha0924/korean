@@ -39,9 +39,11 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
     transferFirstTry: s.transferDone && s.transferWrong === 0,
   })
 
-  // 판결 도달 시 1회 기록 — 렌더 중 side effect 금지, effect에서만
+  // 판결 도달 시 1회 기록 + 표정 마무리(해결=웃음, 미제=찡그림) — 렌더 중 side effect 금지, effect에서만
   useEffect(() => {
-    if (s.phase !== 'verdict' || recorded) return
+    if (s.phase !== 'verdict') return
+    setSprite(s.transferDone ? 'smile' : 'frown')
+    if (recorded) return
     setRecorded(true)
     const n = Number(badges.predict) + Number(badges.deduce) + Number(badges.transfer)
     recordCase(c.id, n, { attempts: 1, correct: s.transferDone ? 1 : 0 }, new Date().toISOString().slice(0, 10))
