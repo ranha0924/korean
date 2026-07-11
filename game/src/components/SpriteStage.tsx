@@ -30,7 +30,7 @@ export function SpriteStage({
         key={sprite}
         src={`/sprites/sori_${sprite}.png`}
         alt={`소리 (${sprite})`}
-        className="pointer-events-none absolute bottom-0 left-0 h-[80dvh] max-w-none origin-bottom-left object-contain drop-shadow-[0_12px_34px_rgba(0,0,0,.55)] animate-[spritein_.3s_cubic-bezier(.2,.8,.2,1)] md:-left-6 lg:h-[86dvh]"
+        className="pointer-events-none absolute bottom-0 left-0 h-[50dvh] max-w-none origin-bottom-left object-contain object-left-bottom opacity-90 drop-shadow-[0_12px_34px_rgba(0,0,0,.55)] animate-[spritein_.3s_cubic-bezier(.2,.8,.2,1)] md:h-[80dvh] md:opacity-100 md:-left-6 lg:h-[86dvh]"
       />
 
       <div className="relative z-10 min-h-dvh">{children}</div>
