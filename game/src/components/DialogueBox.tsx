@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { SceneLine, Sprite } from '../data/types'
 import { useTypewriter } from '../lib/useTypewriter'
+import { Icon } from './ui/Icon'
 
 interface Props {
   lines: SceneLine[]
@@ -27,22 +28,34 @@ export function DialogueBox({ lines, onAllDone, onSpriteChange }: Props) {
     <button
       onClick={advance}
       aria-label="대사 진행"
-      className="group block w-full text-left rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+      className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-night-900"
+      style={{ borderRadius: 'var(--radius)' }}
     >
       <div className="relative mx-auto max-w-5xl">
-        {/* 이름표 탭 */}
-        <div className="absolute -top-3.5 left-5 z-10 rounded-lg bg-mustard px-4 py-1 text-sm font-black tracking-wide text-navy shadow-lg ring-1 ring-black/10">
+        {/* 이름표 명패 */}
+        <div
+          className="absolute -top-3 left-5 z-10 bg-gold px-4 py-1 text-meta font-extrabold tracking-tight text-navy shadow-[2px_2px_0_rgba(0,0,0,.35)]"
+          style={{ borderRadius: 'var(--radius-sm)' }}
+        >
           {line.speaker}
         </div>
 
-        {/* 대사 패널 */}
-        <div className="min-h-[8.5rem] rounded-2xl border border-mustard/35 bg-navy/85 px-6 pb-5 pt-7 text-ivory shadow-[0_-6px_44px_rgba(0,0,0,.5)] ring-1 ring-inset ring-white/10 backdrop-blur-md transition-colors group-hover:border-mustard/55 md:min-h-[9.5rem] md:px-9 md:pt-8">
+        {/* 대사 패널 — 불투명 나이트 서페이스 + 상단 골드 룰 */}
+        <div
+          className="min-h-[8.5rem] border-x border-b border-night-600 border-t-2 border-t-gold bg-night-800 px-6 pb-5 pt-7 text-parch shadow-[0_-6px_44px_rgba(0,0,0,.55)] md:min-h-[9.5rem] md:px-9 md:pt-8"
+          style={{ borderRadius: 'var(--radius)' }}
+        >
           <p className="whitespace-pre-wrap text-lg leading-relaxed tracking-tight md:text-2xl md:leading-[1.7]">
             {tw.shown}
-            {!tw.done && <span className="ml-0.5 inline-block animate-pulse text-mustard">▍</span>}
+            {!tw.done && <span className="ml-0.5 inline-block animate-pulse font-type text-gold">▍</span>}
           </p>
-          <div className="mt-3 h-4 text-right text-xs text-ivory/45">
-            {tw.done ? <span className="animate-pulse">▼ 클릭해서 계속</span> : null}
+          <div className="mt-3 flex h-4 items-center justify-end gap-1 text-xs text-parch-faint">
+            {tw.done ? (
+              <>
+                <span>클릭해서 계속</span>
+                <Icon name="chevron" size={13} className="animate-pulse" />
+              </>
+            ) : null}
           </div>
         </div>
       </div>

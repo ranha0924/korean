@@ -9,20 +9,179 @@
 }
 
 @theme {
+  /* ── base palette (kept) ─────────────────────────── */
   --color-navy: #16233F;
   --color-ivory: #EFE4C6;
   --color-mustard: #D2A02C;
   --color-casered: #B94A3E;
   --color-teal: #2E8B84;
+
+  /* ── night / desk surfaces (opaque) ──────────────── */
+  --color-night-900: #0A1120;
+  --color-night-800: #101A30;
+  --color-night-700: #1B2A47;
+  --color-night-600: #294066;
+
+  /* ── paper / ink (opaque — no alpha in components) ─ */
+  --color-paper: #E8DAB4;      /* main dossier sheet */
+  --color-manila: #DCC896;     /* folder / raised card */
+  --color-manila-deep: #C3AC78;/* folder tab / pressed */
+  --color-edge: #B29A66;       /* hairline rule on paper */
+  --color-ink: #211E17;        /* primary text on paper */
+  --color-ink-soft: #574E3B;   /* secondary text on paper */
+  --color-ink-faint: #675E44;  /* meta / captions on paper (AA on manila) */
+
+  /* ── light text on night surfaces ────────────────── */
+  --color-parch: #EFE4C6;
+  --color-parch-soft: #C6BA97;
+  --color-parch-faint: #8B8368;
+
+  /* ── accent shades ───────────────────────────────── */
+  --color-gold: #D2A02C;
+  --color-gold-deep: #9A6F16;
+  --color-stamp: #B94A3E;
+  --color-stamp-deep: #862E23;
+  --color-solved: #2E8B84;
+  --color-solved-deep: #1E625C;
+
+  /* ── type scale ──────────────────────────────────── */
+  --text-kicker: 0.72rem;
+  --text-kicker--line-height: 1.05rem;
+  --text-kicker--letter-spacing: 0.02em;
+  --text-meta: 0.8rem;
+  --text-lead: 1.125rem;
+  --text-title: 1.6rem;
+  --text-display: 2.5rem;
+
+  /* ── radii (only two rectangular values) ─────────── */
+  --radius-sm: 3px;
+  --radius: 6px;
+
+  /* ── fonts ───────────────────────────────────────── */
   --font-sans: 'Pretendard', ui-sans-serif, system-ui, sans-serif;
+  --font-type: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 }
 
-body { font-family: 'Pretendard', ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body {
+  font-family: 'Pretendard', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: var(--color-night-900);
+}
 
+/* ══ keyframes ═════════════════════════════════════════ */
 @keyframes fadein { from { opacity: 0 } to { opacity: 1 } }
 @keyframes spritein { from { opacity: 0; transform: translateY(28px) } to { opacity: 1; transform: translateY(0) } }
 @keyframes riseup { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes stampin {
+  0% { opacity: 0; transform: rotate(var(--stamp-rot, -6deg)) scale(1.6) }
+  60% { opacity: 1; transform: rotate(var(--stamp-rot, -6deg)) scale(.94) }
+  100% { opacity: 1; transform: rotate(var(--stamp-rot, -6deg)) scale(1) }
+}
+@keyframes grainshift {
+  0% { transform: translate(0, 0) }
+  25% { transform: translate(-4%, 2%) }
+  50% { transform: translate(3%, -3%) }
+  75% { transform: translate(-2%, 4%) }
+  100% { transform: translate(0, 0) }
+}
+
+/* ══ textures (no external images) ═════════════════════ */
+
+/* fibrous paper grain — sits inside any .paper surface */
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: .5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+/* moving film grain — overlays a whole scene */
+.film-grain {
+  pointer-events: none;
+  opacity: .1;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  animation: grainshift 1.2s steps(3) infinite;
+}
+
+/* cinematic vignette */
+.vignette {
+  pointer-events: none;
+  background: radial-gradient(125% 100% at 50% 28%, transparent 42%, rgba(6, 10, 20, .62) 100%);
+}
+
+/* faint halftone dot field */
+.halftone {
+  background-image: radial-gradient(currentColor 1px, transparent 1.5px);
+  background-size: 6px 6px;
+}
+
+/* ══ duotone treatment for the AI illustrations ════════ */
+/* pushes painterly renders toward a printed navy/ivory poster */
+.duo-photo { filter: grayscale(1) contrast(1.06) brightness(.66); }
+.duo-shadow { background: var(--color-navy); mix-blend-mode: multiply; opacity: .82; }
+.duo-light { background: var(--color-ivory); mix-blend-mode: screen; opacity: .34; }
+
+/* character reads as a printed case photo rather than a glossy render */
+.case-photo { filter: contrast(1.05) saturate(.62) brightness(.94) sepia(.14); }
+
+/* ══ component classes ═════════════════════════════════ */
+
+/* opaque paper surface */
+.paper {
+  position: relative;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--color-edge);
+  box-shadow: 2px 3px 0 rgba(20, 16, 8, .16), 0 14px 26px -16px rgba(0, 0, 0, .55);
+}
+.paper-manila { background: var(--color-manila); }
+
+/* small typed section label — replaces tracking-widest mono kickers */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--text-kicker);
+  line-height: var(--text-kicker--line-height);
+  letter-spacing: var(--text-kicker--letter-spacing);
+  font-weight: 700;
+  color: var(--color-ink-soft);
+}
+.kicker::before {
+  content: "";
+  width: 0.7em;
+  height: 2px;
+  background: currentColor;
+  opacity: .7;
+}
+.kicker-ondark { color: var(--color-gold); }
+
+/* rubber stamp */
+.stamp {
+  --stamp-rot: -7deg;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.2em 0.55em;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--color-stamp);
+  border: 2px solid var(--color-stamp);
+  border-radius: var(--radius-sm);
+  transform: rotate(var(--stamp-rot));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-stamp) 40%, transparent);
+  opacity: .92;
+}
+.stamp-solved { color: var(--color-solved-deep); border-color: var(--color-solved-deep); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-solved) 40%, transparent); }
+.stamp-slam { animation: stampin .34s cubic-bezier(.2, .8, .2, 1); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+  .film-grain { animation: none; }
 }

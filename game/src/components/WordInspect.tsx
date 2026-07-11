@@ -1,5 +1,7 @@
 import { decompose } from '../lib/hangul'
 import type { CaseData } from '../data/types'
+import { Paper, Kicker } from './ui/Paper'
+import { Icon } from './ui/Icon'
 
 interface Props {
   word: string
@@ -12,9 +14,9 @@ export function WordInspect({ word, found, evidence, onTap }: Props) {
   const syllables = [...word]
   const bothFound = found.target && found.trigger
   return (
-    <div className="relative rounded-xl bg-ivory p-5 text-navy shadow-lg">
-      <div className="mb-1 text-xs font-bold tracking-widest text-[#9E3D32]">사건 현장</div>
-      <div className="flex justify-center gap-6">
+    <Paper className="p-5">
+      <Kicker><Icon name="search" size={13} /> 사건 현장 — 수상한 소리를 눌러라</Kicker>
+      <div className="mt-3 flex justify-center gap-6">
         {syllables.map((syl, i) => {
           const { cho, jung, jong } = decompose(syl)
           const chips: Array<{ role: 'cho' | 'jong'; jamo: string; label: string } | null> = [
@@ -24,7 +26,7 @@ export function WordInspect({ word, found, evidence, onTap }: Props) {
           ]
           return (
             <div key={i} className="text-center">
-              <div className="text-6xl font-black">{syl}</div>
+              <div className="text-6xl font-extrabold leading-none text-ink">{syl}</div>
               <div className="mt-2 flex justify-center gap-1">
                 {chips.map((chip, k) =>
                   chip ? (
@@ -36,12 +38,13 @@ export function WordInspect({ word, found, evidence, onTap }: Props) {
                         (chip.role === 'cho' && i === evidence.triggerSyllable && chip.jamo === evidence.triggerJamo && found.trigger),
                       )}
                       onClick={() => onTap(i, chip.role, chip.jamo)}
-                      className="rounded-md border-2 border-navy/30 px-2 py-1 text-lg font-bold data-[found=true]:border-casered data-[found=true]:bg-casered data-[found=true]:text-ivory"
+                      className="border border-edge bg-manila px-2 py-1 text-lg font-bold text-ink transition hover:border-ink-soft data-[found=true]:border-stamp-deep data-[found=true]:bg-stamp data-[found=true]:text-ivory focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep"
+                      style={{ borderRadius: 'var(--radius-sm)' }}
                     >
                       {chip.jamo}
                     </button>
                   ) : (
-                    <span key={k} className="px-1 text-base text-navy/35 self-end pb-1">{jung}</span>
+                    <span key={k} className="self-end px-1 pb-1 text-base text-ink-faint">{jung}</span>
                   ),
                 )}
               </div>
@@ -50,10 +53,10 @@ export function WordInspect({ word, found, evidence, onTap }: Props) {
         })}
       </div>
       {bothFound && (
-        <div className="mt-4 border-t-2 border-dashed border-casered pt-2 text-center text-sm font-bold text-[#9E3D32]">
-          🔍 결정적 단서 — 받침 {evidence.targetJamo} 뒤에 비음 {evidence.triggerJamo}
+        <div className="mt-4 flex items-center justify-center gap-1.5 border-t border-dashed border-stamp-deep pt-3 text-meta font-bold text-stamp-deep">
+          <Icon name="search" size={14} /> 결정적 단서 — 받침 {evidence.targetJamo} 뒤에 비음 {evidence.triggerJamo}
         </div>
       )}
-    </div>
+    </Paper>
   )
 }

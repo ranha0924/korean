@@ -11,6 +11,8 @@ import { PredictBuilder } from '../components/PredictBuilder'
 import { ChoiceModal } from '../components/ChoiceModal'
 import { DeducePanel } from '../components/DeducePanel'
 import { VerdictCard } from '../components/VerdictCard'
+import { Icon } from '../components/ui/Icon'
+import { Tag } from '../components/ui/Tag'
 import { blip, buzz, stamp } from '../lib/audio'
 
 export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
@@ -53,17 +55,16 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
 
   return (
     <SpriteStage sprite={sprite}>
-      {/* 상단 바 */}
-      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 md:px-8">
+      {/* 상단 바 — 페이퍼 탭 */}
+      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-4 py-3 md:px-7 md:py-4">
         <button
           onClick={onExit}
-          className="rounded-full bg-navy/45 px-3.5 py-1.5 text-sm text-ivory/85 ring-1 ring-white/10 backdrop-blur transition hover:bg-navy/70 hover:text-ivory"
+          className="inline-flex items-center gap-1.5 border border-edge bg-manila px-3 py-1.5 text-meta font-semibold text-ink transition hover:bg-manila-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-night-900"
+          style={{ borderRadius: 'var(--radius-sm)' }}
         >
-          ← 수사 본부
+          <Icon name="back" size={15} /> 수사 본부
         </button>
-        <div className="rounded-full bg-navy/45 px-3.5 py-1.5 font-mono text-xs tracking-[0.3em] text-ivory/70 ring-1 ring-white/10 backdrop-blur">
-          사건 {c.id.split('-').pop()}
-        </div>
+        <Tag tone="dark">CASE {c.id.split('-').pop()}</Tag>
       </header>
 
       {/* 퍼즐 무대 — 우측 정렬, 하단 대화 바 위 */}
