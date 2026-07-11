@@ -1,0 +1,212 @@
+[
+  {
+    "id": "nas-001",
+    "word": "국물",
+    "answer": "궁물",
+    "display": "[궁물]",
+    "ruleId": "nasalization",
+    "ruleName": "비음화",
+    "clause": "표준 발음법 제18항",
+    "formula": "ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄱ", "triggerSyllable": 1, "triggerJamo": "ㅁ" },
+    "deduce": { "question": "비음 ㅁ 앞에서, 받침 ㄱ은 무슨 소리로 변할까요?", "answerJamo": "ㅇ" },
+    "change": "ㄱ → ㅇ",
+    "reason": "비음 ㅁ의 영향을 받아 앞의 ㄱ도 비음 ㅇ으로 변했다.",
+    "predict": { "syllables": ["국", "물"], "editSyllable": 0, "answerJamo": "ㅇ" },
+    "transferWords": [
+      { "word": "먹물", "answer": "멍물", "predict": { "syllables": ["먹", "물"], "editSyllable": 0, "answerJamo": "ㅇ" } },
+      { "word": "죽는", "answer": "중는", "predict": { "syllables": ["죽", "는"], "editSyllable": 0, "answerJamo": "ㅇ" } }
+    ],
+    "choices": ["국물", "궁물", "군물", "굼물"],
+    "hint": "콧소리(ㄴ·ㅁ) 앞에서는 앞의 소리도 콧소리로 변할 수 있어요."
+  },
+  {
+    "id": "nas-002",
+    "word": "먹는",
+    "answer": "멍는",
+    "display": "[멍는]",
+    "ruleId": "nasalization",
+    "ruleName": "비음화",
+    "clause": "표준 발음법 제18항",
+    "formula": "ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄱ", "triggerSyllable": 1, "triggerJamo": "ㄴ" },
+    "deduce": { "question": "비음 ㄴ 앞에서, 받침 ㄱ은 무슨 소리로 변할까요?", "answerJamo": "ㅇ" },
+    "change": "ㄱ → ㅇ",
+    "reason": "비음 ㄴ의 영향을 받아 앞의 ㄱ도 비음 ㅇ으로 변했다.",
+    "predict": { "syllables": ["먹", "는"], "editSyllable": 0, "answerJamo": "ㅇ" },
+    "transferWords": [
+      { "word": "썩는", "answer": "썽는", "predict": { "syllables": ["썩", "는"], "editSyllable": 0, "answerJamo": "ㅇ" } },
+      { "word": "막내", "answer": "망내", "predict": { "syllables": ["막", "내"], "editSyllable": 0, "answerJamo": "ㅇ" } }
+    ],
+    "choices": ["먹는", "멍는", "먼는", "멈는"],
+    "hint": "콧소리(ㄴ·ㅁ) 앞에서는 앞의 소리도 콧소리로 변할 수 있어요."
+  },
+  {
+    "id": "nas-003",
+    "word": "닫는",
+    "answer": "단는",
+    "display": "[단는]",
+    "ruleId": "nasalization",
+    "ruleName": "비음화",
+    "clause": "표준 발음법 제18항",
+    "formula": "ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄷ", "triggerSyllable": 1, "triggerJamo": "ㄴ" },
+    "deduce": { "question": "비음 ㄴ 앞에서, 받침 ㄷ은 무슨 소리로 변할까요?", "answerJamo": "ㄴ" },
+    "change": "ㄷ → ㄴ",
+    "reason": "비음 ㄴ의 영향을 받아 앞의 ㄷ도 비음 ㄴ으로 변했다.",
+    "predict": { "syllables": ["닫", "는"], "editSyllable": 0, "answerJamo": "ㄴ" },
+    "transferWords": [
+      { "word": "묻는", "answer": "문는", "predict": { "syllables": ["묻", "는"], "editSyllable": 0, "answerJamo": "ㄴ" } },
+      { "word": "걷는", "answer": "건는", "predict": { "syllables": ["걷", "는"], "editSyllable": 0, "answerJamo": "ㄴ" } }
+    ],
+    "choices": ["닫는", "단는", "당는", "담는"],
+    "hint": "콧소리(ㄴ·ㅁ) 앞에서는 앞의 소리도 콧소리로 변할 수 있어요."
+  },
+  {
+    "id": "nas-004",
+    "word": "잡는",
+    "answer": "잠는",
+    "display": "[잠는]",
+    "ruleId": "nasalization",
+    "ruleName": "비음화",
+    "clause": "표준 발음법 제18항",
+    "formula": "ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㅂ", "triggerSyllable": 1, "triggerJamo": "ㄴ" },
+    "deduce": { "question": "비음 ㄴ 앞에서, 받침 ㅂ은 무슨 소리로 변할까요?", "answerJamo": "ㅁ" },
+    "change": "ㅂ → ㅁ",
+    "reason": "비음 ㄴ의 영향을 받아 앞의 ㅂ도 비음 ㅁ으로 변했다.",
+    "predict": { "syllables": ["잡", "는"], "editSyllable": 0, "answerJamo": "ㅁ" },
+    "transferWords": [
+      { "word": "입는", "answer": "임는", "predict": { "syllables": ["입", "는"], "editSyllable": 0, "answerJamo": "ㅁ" } },
+      { "word": "접는", "answer": "점는", "predict": { "syllables": ["접", "는"], "editSyllable": 0, "answerJamo": "ㅁ" } }
+    ],
+    "choices": ["잡는", "잠는", "잔는", "장는"],
+    "hint": "콧소리(ㄴ·ㅁ) 앞에서는 앞의 소리도 콧소리로 변할 수 있어요."
+  },
+  {
+    "id": "nas-005",
+    "word": "밥물",
+    "answer": "밤물",
+    "display": "[밤물]",
+    "ruleId": "nasalization",
+    "ruleName": "비음화",
+    "clause": "표준 발음법 제18항",
+    "formula": "ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㅂ", "triggerSyllable": 1, "triggerJamo": "ㅁ" },
+    "deduce": { "question": "비음 ㅁ 앞에서, 받침 ㅂ은 무슨 소리로 변할까요?", "answerJamo": "ㅁ" },
+    "change": "ㅂ → ㅁ",
+    "reason": "비음 ㅁ의 영향을 받아 앞의 ㅂ도 비음 ㅁ으로 변했다.",
+    "predict": { "syllables": ["밥", "물"], "editSyllable": 0, "answerJamo": "ㅁ" },
+    "transferWords": [
+      { "word": "집념", "answer": "짐념", "predict": { "syllables": ["집", "념"], "editSyllable": 0, "answerJamo": "ㅁ" } },
+      { "word": "밥만", "answer": "밤만", "predict": { "syllables": ["밥", "만"], "editSyllable": 0, "answerJamo": "ㅁ" } }
+    ],
+    "choices": ["밥물", "밤물", "방물", "반물"],
+    "hint": "콧소리(ㄴ·ㅁ) 앞에서는 앞의 소리도 콧소리로 변할 수 있어요."
+  },
+  {
+    "id": "nas-006",
+    "word": "국민",
+    "answer": "궁민",
+    "display": "[궁민]",
+    "ruleId": "nasalization",
+    "ruleName": "비음화",
+    "clause": "표준 발음법 제18항",
+    "formula": "ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄱ", "triggerSyllable": 1, "triggerJamo": "ㅁ" },
+    "deduce": { "question": "비음 ㅁ 앞에서, 받침 ㄱ은 무슨 소리로 변할까요?", "answerJamo": "ㅇ" },
+    "change": "ㄱ → ㅇ",
+    "reason": "비음 ㅁ의 영향을 받아 앞의 ㄱ도 비음 ㅇ으로 변했다.",
+    "predict": { "syllables": ["국", "민"], "editSyllable": 0, "answerJamo": "ㅇ" },
+    "transferWords": [
+      { "word": "학년", "answer": "항년", "predict": { "syllables": ["학", "년"], "editSyllable": 0, "answerJamo": "ㅇ" } },
+      { "word": "목마", "answer": "몽마", "predict": { "syllables": ["목", "마"], "editSyllable": 0, "answerJamo": "ㅇ" } }
+    ],
+    "choices": ["국민", "궁민", "군민", "굼민"],
+    "hint": "콧소리(ㄴ·ㅁ) 앞에서는 앞의 소리도 콧소리로 변할 수 있어요."
+  },
+  {
+    "id": "nas-007",
+    "word": "믿는",
+    "answer": "민는",
+    "display": "[민는]",
+    "ruleId": "nasalization",
+    "ruleName": "비음화",
+    "clause": "표준 발음법 제18항",
+    "formula": "ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄷ", "triggerSyllable": 1, "triggerJamo": "ㄴ" },
+    "deduce": { "question": "비음 ㄴ 앞에서, 받침 ㄷ은 무슨 소리로 변할까요?", "answerJamo": "ㄴ" },
+    "change": "ㄷ → ㄴ",
+    "reason": "비음 ㄴ의 영향을 받아 앞의 ㄷ도 비음 ㄴ으로 변했다.",
+    "predict": { "syllables": ["믿", "는"], "editSyllable": 0, "answerJamo": "ㄴ" },
+    "transferWords": [
+      { "word": "받는", "answer": "반는", "predict": { "syllables": ["받", "는"], "editSyllable": 0, "answerJamo": "ㄴ" } },
+      { "word": "얻는", "answer": "언는", "predict": { "syllables": ["얻", "는"], "editSyllable": 0, "answerJamo": "ㄴ" } }
+    ],
+    "choices": ["믿는", "민는", "밍는", "밈는"],
+    "hint": "콧소리(ㄴ·ㅁ) 앞에서는 앞의 소리도 콧소리로 변할 수 있어요."
+  },
+  {
+    "id": "nas-008",
+    "word": "작년",
+    "answer": "장년",
+    "display": "[장년]",
+    "ruleId": "nasalization",
+    "ruleName": "비음화",
+    "clause": "표준 발음법 제18항",
+    "formula": "ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄱ", "triggerSyllable": 1, "triggerJamo": "ㄴ" },
+    "deduce": { "question": "비음 ㄴ 앞에서, 받침 ㄱ은 무슨 소리로 변할까요?", "answerJamo": "ㅇ" },
+    "change": "ㄱ → ㅇ",
+    "reason": "비음 ㄴ의 영향을 받아 앞의 ㄱ도 비음 ㅇ으로 변했다.",
+    "predict": { "syllables": ["작", "년"], "editSyllable": 0, "answerJamo": "ㅇ" },
+    "transferWords": [
+      { "word": "속눈썹", "answer": "송눈썹", "predict": { "syllables": ["속", "눈", "썹"], "editSyllable": 0, "answerJamo": "ㅇ" } },
+      { "word": "막노동", "answer": "망노동", "predict": { "syllables": ["막", "노", "동"], "editSyllable": 0, "answerJamo": "ㅇ" } }
+    ],
+    "choices": ["작년", "장년", "잔년", "잠년"],
+    "hint": "콧소리(ㄴ·ㅁ) 앞에서는 앞의 소리도 콧소리로 변할 수 있어요."
+  },
+  {
+    "id": "nas-009",
+    "word": "업무",
+    "answer": "엄무",
+    "display": "[엄무]",
+    "ruleId": "nasalization",
+    "ruleName": "비음화",
+    "clause": "표준 발음법 제18항",
+    "formula": "ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㅂ", "triggerSyllable": 1, "triggerJamo": "ㅁ" },
+    "deduce": { "question": "비음 ㅁ 앞에서, 받침 ㅂ은 무슨 소리로 변할까요?", "answerJamo": "ㅁ" },
+    "change": "ㅂ → ㅁ",
+    "reason": "비음 ㅁ의 영향을 받아 앞의 ㅂ도 비음 ㅁ으로 변했다.",
+    "predict": { "syllables": ["업", "무"], "editSyllable": 0, "answerJamo": "ㅁ" },
+    "transferWords": [
+      { "word": "입문", "answer": "임문", "predict": { "syllables": ["입", "문"], "editSyllable": 0, "answerJamo": "ㅁ" } },
+      { "word": "접목", "answer": "점목", "predict": { "syllables": ["접", "목"], "editSyllable": 0, "answerJamo": "ㅁ" } }
+    ],
+    "choices": ["업무", "엄무", "엉무", "언무"],
+    "hint": "콧소리(ㄴ·ㅁ) 앞에서는 앞의 소리도 콧소리로 변할 수 있어요."
+  },
+  {
+    "id": "nas-010",
+    "word": "십만",
+    "answer": "심만",
+    "display": "[심만]",
+    "ruleId": "nasalization",
+    "ruleName": "비음화",
+    "clause": "표준 발음법 제18항",
+    "formula": "ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㅂ", "triggerSyllable": 1, "triggerJamo": "ㅁ" },
+    "deduce": { "question": "비음 ㅁ 앞에서, 받침 ㅂ은 무슨 소리로 변할까요?", "answerJamo": "ㅁ" },
+    "change": "ㅂ → ㅁ",
+    "reason": "비음 ㅁ의 영향을 받아 앞의 ㅂ도 비음 ㅁ으로 변했다.",
+    "predict": { "syllables": ["십", "만"], "editSyllable": 0, "answerJamo": "ㅁ" },
+    "transferWords": [
+      { "word": "합니다", "answer": "함니다", "predict": { "syllables": ["합", "니", "다"], "editSyllable": 0, "answerJamo": "ㅁ" } },
+      { "word": "갑니다", "answer": "감니다", "predict": { "syllables": ["갑", "니", "다"], "editSyllable": 0, "answerJamo": "ㅁ" } }
+    ],
+    "choices": ["십만", "심만", "싱만", "신만"],
+    "hint": "콧소리(ㄴ·ㅁ) 앞에서는 앞의 소리도 콧소리로 변할 수 있어요."
+  }
+]

@@ -1,0 +1,38 @@
+import type { CaseData, SceneLine, Sprite } from './types'
+import { SPEAKER } from './types'
+
+export type Phase5 = 'intro' | 'inspect' | 'deduce' | 'transfer' | 'verdict'
+
+const L = (line: string, sprite: Sprite): SceneLine => ({ speaker: SPEAKER, line, sprite })
+
+export function defaultScenes(c: CaseData, transferWord: string): Record<Phase5, SceneLine[]> {
+  const tgt = c.evidence.targetJamo
+  const trg = c.evidence.triggerJamo
+  return {
+    intro: [
+      L(`탐정님, 신고가 들어왔어요. '${c.word}'라는 단어인데… 소리가 글자와 다르대요.`, 'idle'),
+      L(`단어를 눌러서 수상한 부분을 찾아볼까요?`, 'thinking'),
+    ],
+    inspect: [
+      L(`받침 ${tgt} 바로 뒤에… 비음 ${trg}이(가) 있네요. 수상한데요?`, 'thinking'),
+      L(`그럼 이 단어, 실제로는 어떻게 소리 날까요? 받침을 직접 맞춰 보세요.`, 'idle'),
+    ],
+    deduce: [
+      L(`맞아요! 그럼 정리해 보죠. ${c.deduce.question}`, 'thinking'),
+    ],
+    transfer: [
+      L(`규칙이 정말 맞다면, 처음 보는 단어도 설명돼야겠죠? '${transferWord}'는요?`, 'thinking'),
+    ],
+    verdict: [
+      L(`사건 종결! 범인은 ${c.ruleName}(${c.clause})이었어요.`, 'smile'),
+    ],
+  }
+}
+
+/** 오답 시 끼어드는 리액션 대사 */
+export const REACTIONS = {
+  wrongPredict: L('음… 그건 아닌 것 같아요. 단서를 다시 볼까요? 힌트가 필요하면 "용의자 좁히기"를 눌러요.', 'frown'),
+  wrongDeduce: L('아까 찾은 단서를 떠올려 봐요. 콧소리 앞에서는 어떻게 됐죠?', 'frown'),
+  wrongTransfer: L('아쉬워요… 수법을 아직 완전히 익히지 못했네요. 이 사건은 미제로 남겨 둘게요.', 'frown'),
+  transferOk: L('역시! 같은 범인의 소행이 맞았어요.', 'smile'),
+} as const
