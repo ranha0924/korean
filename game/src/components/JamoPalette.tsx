@@ -9,7 +9,8 @@ export function JamoPalette({ onPick, disabled }: { onPick: (j: string) => void;
           aria-label={`자모 ${j}`}
           disabled={disabled}
           onClick={() => onPick(j)}
-          className="rounded-lg bg-ivory py-2.5 text-xl font-black text-navy shadow hover:bg-mustard active:scale-95 disabled:opacity-40"
+          className="min-h-11 bg-night-700 py-2.5 text-xl font-bold text-parch shadow-[0_2px_0_var(--color-night-900)] transition hover:bg-night-600 active:translate-y-px active:shadow-none disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep"
+          style={{ borderRadius: 'var(--radius-sm)' }}
         >
           {j}
         </button>

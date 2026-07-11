@@ -1,4 +1,7 @@
 import type { CaseData } from '../data/types'
+import { Paper, Kicker } from './ui/Paper'
+import { Stamp } from './ui/Stamp'
+import { Icon } from './ui/Icon'
 
 interface Props {
   c: CaseData
@@ -9,29 +12,57 @@ interface Props {
 
 export function VerdictCard({ c, badges, transferDone, onNext }: Props) {
   const badge = (on: boolean, label: string) => (
-    <div className={`rounded-lg border-2 px-2 py-1 text-center text-sm font-bold ${on ? 'border-mustard bg-mustard/20 text-mustard' : 'border-navy/25 text-navy/45'}`}>
-      {on ? '⭐' : '☆'} {label}
+    <div
+      className={`flex items-center justify-center gap-1 border px-2 py-1 text-meta font-bold ${on ? 'border-gold-deep text-gold-deep' : 'border-edge text-ink-faint'}`}
+      style={{ borderRadius: 'var(--radius-sm)' }}
+    >
+      <Icon name={on ? 'star' : 'star-off'} size={13} /> {label}
     </div>
   )
   return (
-    <div className="rounded-xl bg-ivory p-5 text-navy shadow-2xl">
-      <div className="mb-2 text-center text-xs font-black tracking-[0.3em] text-casered">사 건 판 결</div>
-      <dl className="space-y-1 text-sm">
-        <div className="flex justify-between"><dt className="font-bold">표준 발음</dt><dd className="text-lg font-black">{c.display}</dd></div>
-        <div className="flex justify-between"><dt className="font-bold">범인</dt><dd>{c.ruleName} <span className="text-navy/70">({c.clause})</span></dd></div>
-        <div className="flex justify-between"><dt className="font-bold">변화</dt><dd className="font-bold text-casered">{c.change}</dd></div>
-        <div><dt className="font-bold">이유</dt><dd className="text-navy/80">{c.reason}</dd></div>
+    <Paper className="relative overflow-hidden p-5 text-ink">
+      {/* 판결 도장 */}
+      <div className="pointer-events-none absolute right-4 top-4">
+        <Stamp tone={transferDone ? 'solved' : 'red'} slam rotate={-11} className="text-lg">
+          {transferDone ? '해결' : '미제'}
+        </Stamp>
+      </div>
+
+      <Kicker>판결문 · VERDICT</Kicker>
+      <dl className="mt-3 space-y-1.5 text-sm">
+        <div className="flex justify-between gap-3 pr-24"><dt className="font-bold text-ink-soft">표준 발음</dt><dd className="text-lg font-extrabold text-ink">{c.display}</dd></div>
+        <div className="flex justify-between gap-3"><dt className="font-bold text-ink-soft">범인</dt><dd className="text-right">{c.ruleName} <span className="text-ink-faint">({c.clause})</span></dd></div>
+        <div className="flex justify-between gap-3"><dt className="font-bold text-ink-soft">변화</dt><dd className="font-bold text-stamp-deep">{c.change}</dd></div>
+        <div><dt className="font-bold text-ink-soft">이유</dt><dd className="mt-0.5 text-ink-soft">{c.reason}</dd></div>
       </dl>
-      <div className="my-3 rotate-[-2deg] rounded border-4 border-double border-casered p-2 text-center font-black text-casered">
+
+      <div
+        className="my-3 rotate-[-1.5deg] border-2 border-double border-stamp p-2 text-center font-extrabold tracking-tight text-stamp"
+        style={{ borderRadius: 'var(--radius-sm)' }}
+      >
         {c.formula}
       </div>
-      {!transferDone && <div className="mb-2 rounded bg-casered/10 p-2 text-center text-sm font-bold text-casered">⚠ 미제 사건 — 새 단어 적용(전이)에 실패했어요. 재수사가 필요해요.</div>}
+
+      {!transferDone && (
+        <div
+          className="mb-2 flex items-center gap-1.5 bg-stamp/12 p-2 text-meta font-bold text-stamp-deep"
+          style={{ borderRadius: 'var(--radius-sm)' }}
+        >
+          <Icon name="alert" size={15} /> 미제 사건 — 새 단어 적용(전이)에 실패했어요. 재수사가 필요해요.
+        </div>
+      )}
+
       <div className="mb-3 grid grid-cols-3 gap-2">
         {badge(badges.predict, '예측')}{badge(badges.deduce, '도출')}{badge(badges.transfer, '전이')}
       </div>
-      <button onClick={onNext} className="w-full min-h-11 rounded-lg bg-navy py-2 font-bold text-ivory hover:bg-teal">
+
+      <button
+        onClick={onNext}
+        className="min-h-11 w-full bg-night-800 py-2.5 font-bold text-parch transition hover:bg-solved-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+        style={{ borderRadius: 'var(--radius-sm)' }}
+      >
         수사 본부로
       </button>
-    </div>
+    </Paper>
   )
 }
