@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 export function useTypewriter(text: string, cps = 30) {
   const [count, setCount] = useState(0)
   const timer = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setCount(0)
     timer.current = setInterval(() => {
       setCount((n) => {

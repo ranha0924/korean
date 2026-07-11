@@ -83,5 +83,8 @@ export function flowReducer(s: FlowState, a: FlowAction, c: CaseData): FlowState
         reaction: ok ? 'transferOk' : 'wrongTransfer',
       }
     }
+
+    default:
+      return s
   }
 }

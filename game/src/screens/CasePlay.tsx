@@ -26,10 +26,12 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
   function dispatch(a: FlowAction) {
     const before = s.phase
     const after = flowReducer(s, a, c)
-    // 효과음: 국면 전진=blip, 오답 리액션=buzz, 판결 도달=stamp
-    if (after.phase === 'verdict' && before !== 'verdict') stamp()
+    // 효과음: 오답 카운터 증가(반복 오답·전이 실패 포함)=buzz, 판결 도달=stamp, 국면 전진=blip
+    const wrongBefore = s.predictWrong + s.deduceWrong + s.transferWrong
+    const wrongAfter = after.predictWrong + after.deduceWrong + after.transferWrong
+    if (wrongAfter > wrongBefore) buzz()
+    else if (after.phase === 'verdict' && before !== 'verdict') stamp()
     else if (after.phase !== before) blip()
-    else if (after.reaction && after.reaction !== s.reaction) buzz()
     rawDispatch(a)
   }
 
