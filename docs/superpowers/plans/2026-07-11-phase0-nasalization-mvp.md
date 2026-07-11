@@ -427,8 +427,9 @@ describe('nasalization.json 무결성', () => {
 
 - [ ] **Step 6: 대사 템플릿**
 
-`game/src/data/scenes.ts`:
+`game/src/data/scenes.ts` — **조사(助詞)는 받침 유무에 따라 `josa()`로 선택**(국물**이**라는/업무라는, 먹물**은**요/막내는요):
 ```ts
+import { decompose } from '../lib/hangul'
 import type { CaseData, SceneLine, Sprite } from './types'
 import { SPEAKER } from './types'
 
@@ -436,29 +437,67 @@ export type Phase5 = 'intro' | 'inspect' | 'deduce' | 'transfer' | 'verdict'
 
 const L = (line: string, sprite: Sprite): SceneLine => ({ speaker: SPEAKER, line, sprite })
 
+/** 마지막 글자의 받침 유무로 조사를 고른다: josa('국물','이라는','라는') → '이라는' */
+export function josa(word: string, withJong: string, withoutJong: string): string {
+  try {
+    return decompose(word[word.length - 1]).jong ? withJong : withoutJong
+  } catch {
+    return withJong // 비완성형 글자는 데이터에 없음 — 안전 기본값
+  }
+}
+
 export function defaultScenes(c: CaseData, transferWord: string): Record<Phase5, SceneLine[]> {
   const tgt = c.evidence.targetJamo
   const trg = c.evidence.triggerJamo
   return {
     intro: [
-      L(`탐정님, 신고가 들어왔어요. '${c.word}'라는 단어인데… 소리가 글자와 다르대요.`, 'idle'),
+      L(`탐정님, 신고가 들어왔어요. '${c.word}'${josa(c.word, '이라는', '라는')} 단어인데… 소리가 글자와 다르대요.`, 'idle'),
       L(`단어를 눌러서 수상한 부분을 찾아볼까요?`, 'thinking'),
     ],
     inspect: [
-      L(`받침 ${tgt} 바로 뒤에… 비음 ${trg}이(가) 있네요. 수상한데요?`, 'thinking'),
+      L(`받침 ${tgt} 바로 뒤에… 비음 ${trg}이 있네요. 수상한데요?`, 'thinking'),
       L(`그럼 이 단어, 실제로는 어떻게 소리 날까요? 받침을 직접 맞춰 보세요.`, 'idle'),
     ],
     deduce: [
       L(`맞아요! 그럼 정리해 보죠. ${c.deduce.question}`, 'thinking'),
     ],
     transfer: [
-      L(`규칙이 정말 맞다면, 처음 보는 단어도 설명돼야겠죠? '${transferWord}'는요?`, 'thinking'),
+      L(`규칙이 정말 맞다면, 처음 보는 단어도 설명돼야겠죠? '${transferWord}'${josa(transferWord, '은요', '는요')}?`, 'thinking'),
     ],
     verdict: [
-      L(`사건 종결! 범인은 ${c.ruleName}(${c.clause})이었어요.`, 'smile'),
+      L(`사건 종결! 범인은 ${c.ruleName}${josa(c.ruleName, '이었어요', '였어요')}. (${c.clause})`, 'smile'),
     ],
   }
 }
+```
+참고: 자모 이름(기역·니은·미음…)은 전부 받침으로 끝나므로 inspect의 `${trg}이`는 항상 어법에 맞다. `scenes.test.ts`로 조사 일치를 고정한다:
+```ts
+import { describe, it, expect } from 'vitest'
+import { josa, defaultScenes } from './scenes'
+import cases from './nasalization.json'
+import type { CaseData } from './types'
+
+const list = cases as CaseData[]
+const 국물 = list[0]
+const 업무 = list.find((c) => c.word === '업무')!
+
+describe('josa', () => {
+  it('받침 있음 → 이라는', () => expect(josa('국물', '이라는', '라는')).toBe('이라는'))
+  it('받침 없음 → 라는', () => expect(josa('업무', '이라는', '라는')).toBe('라는'))
+})
+
+describe('defaultScenes 조사 일치', () => {
+  it("국물 intro → '국물'이라는", () =>
+    expect(defaultScenes(국물, '먹물').intro[0].line).toContain("'국물'이라는"))
+  it("업무 intro → '업무'라는", () =>
+    expect(defaultScenes(업무, '입문').intro[0].line).toContain("'업무'라는"))
+  it("받침 전이어 → '먹물'은요?", () =>
+    expect(defaultScenes(국물, '먹물').transfer[0].line).toContain("'먹물'은요?"))
+  it("모음 끝 전이어 → '막내'는요?", () =>
+    expect(defaultScenes(국물, '막내').transfer[0].line).toContain("'막내'는요?"))
+  it('verdict → 비음화였어요', () =>
+    expect(defaultScenes(국물, '먹물').verdict[0].line).toContain('비음화였어요'))
+})
 
 /** 오답 시 끼어드는 리액션 대사 */
 export const REACTIONS = {
@@ -1426,7 +1465,10 @@ export function Home({ onSelect }: { onSelect: (c: CaseData) => void }) {
   const list = cases as CaseData[]
   const pct = masteryPercent(rule)
   return (
-    <div className="min-h-dvh bg-navy p-6 text-ivory">
+    <div
+      className="min-h-dvh bg-navy bg-cover bg-center p-6 text-ivory"
+      style={{ backgroundImage: "linear-gradient(rgba(22,35,63,.88), rgba(22,35,63,.94)), url('/bg/office.png')" }}
+    >
       <header className="mx-auto max-w-2xl">
         <h1 className="font-mono text-3xl font-black tracking-widest text-mustard">발음탐정</h1>
         <p className="mt-1 text-sm text-ivory/60">글자는 거짓말한다. 소리의 증거를 찾아라.</p>
