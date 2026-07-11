@@ -1,0 +1,128 @@
+[
+  {
+    "id": "liq-001",
+    "word": "신라",
+    "answer": "실라",
+    "display": "[실라]",
+    "ruleId": "liquidization",
+    "ruleName": "유음화",
+    "clause": "표준 발음법 제20항",
+    "formula": "ㄴ + ㄹ / ㄹ + ㄴ → ㄹ·ㄹ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄴ", "triggerSyllable": 1, "triggerJamo": "ㄹ" },
+    "deduce": { "question": "유음 ㄹ 앞에서, 받침 ㄴ은 무슨 소리로 변할까요?", "answerJamo": "ㄹ" },
+    "change": "ㄴ → ㄹ",
+    "reason": "흐르는 소리 ㄹ의 힘에 이끌려 앞의 ㄴ도 ㄹ로 발음된다.",
+    "predict": { "syllables": ["신", "라"], "editSyllable": 0, "answerJamo": "ㄹ" },
+    "transferWords": [
+      { "word": "논리", "answer": "놀리", "predict": { "syllables": ["논", "리"], "editSyllable": 0, "answerJamo": "ㄹ" } },
+      { "word": "신랑", "answer": "실랑", "predict": { "syllables": ["신", "랑"], "editSyllable": 0, "answerJamo": "ㄹ" } }
+    ],
+    "choices": ["신라", "실라", "신나", "실나"],
+    "hint": "흐르는 소리 ㄹ 옆에서는 ㄴ도 ㄹ처럼 흘러가요."
+  },
+  {
+    "id": "liq-002",
+    "word": "난로",
+    "answer": "날로",
+    "display": "[날로]",
+    "ruleId": "liquidization",
+    "ruleName": "유음화",
+    "clause": "표준 발음법 제20항",
+    "formula": "ㄴ + ㄹ / ㄹ + ㄴ → ㄹ·ㄹ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄴ", "triggerSyllable": 1, "triggerJamo": "ㄹ" },
+    "deduce": { "question": "유음 ㄹ 앞에서, 받침 ㄴ은 무슨 소리로 변할까요?", "answerJamo": "ㄹ" },
+    "change": "ㄴ → ㄹ",
+    "reason": "흐르는 소리 ㄹ의 힘에 이끌려 앞의 ㄴ도 ㄹ로 발음된다.",
+    "predict": { "syllables": ["난", "로"], "editSyllable": 0, "answerJamo": "ㄹ" },
+    "transferWords": [
+      { "word": "관리", "answer": "괄리", "predict": { "syllables": ["관", "리"], "editSyllable": 0, "answerJamo": "ㄹ" } },
+      { "word": "원리", "answer": "월리", "predict": { "syllables": ["원", "리"], "editSyllable": 0, "answerJamo": "ㄹ" } }
+    ],
+    "choices": ["난로", "날로", "난노", "날노"],
+    "hint": "흐르는 소리 ㄹ 옆에서는 ㄴ도 ㄹ처럼 흘러가요."
+  },
+  {
+    "id": "liq-003",
+    "word": "권력",
+    "answer": "궐력",
+    "display": "[궐력]",
+    "ruleId": "liquidization",
+    "ruleName": "유음화",
+    "clause": "표준 발음법 제20항",
+    "formula": "ㄴ + ㄹ / ㄹ + ㄴ → ㄹ·ㄹ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄴ", "triggerSyllable": 1, "triggerJamo": "ㄹ" },
+    "deduce": { "question": "유음 ㄹ 앞에서, 받침 ㄴ은 무슨 소리로 변할까요?", "answerJamo": "ㄹ" },
+    "change": "ㄴ → ㄹ",
+    "reason": "흐르는 소리 ㄹ의 힘에 이끌려 앞의 ㄴ도 ㄹ로 발음된다.",
+    "predict": { "syllables": ["권", "력"], "editSyllable": 0, "answerJamo": "ㄹ" },
+    "transferWords": [
+      { "word": "편리", "answer": "펼리", "predict": { "syllables": ["편", "리"], "editSyllable": 0, "answerJamo": "ㄹ" } },
+      { "word": "곤란", "answer": "골란", "predict": { "syllables": ["곤", "란"], "editSyllable": 0, "answerJamo": "ㄹ" } }
+    ],
+    "choices": ["권력", "궐력", "권녁", "궐녁"],
+    "hint": "흐르는 소리 ㄹ 옆에서는 ㄴ도 ㄹ처럼 흘러가요."
+  },
+  {
+    "id": "liq-004",
+    "word": "진리",
+    "answer": "질리",
+    "display": "[질리]",
+    "ruleId": "liquidization",
+    "ruleName": "유음화",
+    "clause": "표준 발음법 제20항",
+    "formula": "ㄴ + ㄹ / ㄹ + ㄴ → ㄹ·ㄹ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄴ", "triggerSyllable": 1, "triggerJamo": "ㄹ" },
+    "deduce": { "question": "유음 ㄹ 앞에서, 받침 ㄴ은 무슨 소리로 변할까요?", "answerJamo": "ㄹ" },
+    "change": "ㄴ → ㄹ",
+    "reason": "흐르는 소리 ㄹ의 힘에 이끌려 앞의 ㄴ도 ㄹ로 발음된다.",
+    "predict": { "syllables": ["진", "리"], "editSyllable": 0, "answerJamo": "ㄹ" },
+    "transferWords": [
+      { "word": "만리", "answer": "말리", "predict": { "syllables": ["만", "리"], "editSyllable": 0, "answerJamo": "ㄹ" } },
+      { "word": "원료", "answer": "월료", "predict": { "syllables": ["원", "료"], "editSyllable": 0, "answerJamo": "ㄹ" } }
+    ],
+    "choices": ["진리", "질리", "진니", "질니"],
+    "hint": "흐르는 소리 ㄹ 옆에서는 ㄴ도 ㄹ처럼 흘러가요."
+  },
+  {
+    "id": "liq-005",
+    "word": "칼날",
+    "answer": "칼랄",
+    "display": "[칼랄]",
+    "ruleId": "liquidization",
+    "ruleName": "유음화",
+    "clause": "표준 발음법 제20항",
+    "formula": "ㄴ + ㄹ / ㄹ + ㄴ → ㄹ·ㄹ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄹ", "triggerSyllable": 1, "triggerJamo": "ㄴ" },
+    "deduce": { "question": "유음 ㄹ 뒤에서, 첫소리 ㄴ은 무슨 소리로 변할까요?", "answerJamo": "ㄹ" },
+    "change": "ㄴ → ㄹ",
+    "reason": "앞선 ㄹ의 힘에 이끌려 뒤의 ㄴ도 ㄹ로 발음된다.",
+    "predict": { "syllables": ["칼", "날"], "editSyllable": 1, "answerJamo": "ㄹ", "role": "cho" },
+    "transferWords": [
+      { "word": "설날", "answer": "설랄", "predict": { "syllables": ["설", "날"], "editSyllable": 1, "answerJamo": "ㄹ", "role": "cho" } },
+      { "word": "겨울날", "answer": "겨울랄", "predict": { "syllables": ["겨", "울", "날"], "editSyllable": 2, "answerJamo": "ㄹ", "role": "cho" } }
+    ],
+    "choices": ["칼날", "칼랄", "칼란", "칸날"],
+    "hint": "흐르는 소리 ㄹ 옆에서는 ㄴ도 ㄹ처럼 흘러가요."
+  },
+  {
+    "id": "liq-006",
+    "word": "대관령",
+    "answer": "대괄령",
+    "display": "[대괄령]",
+    "ruleId": "liquidization",
+    "ruleName": "유음화",
+    "clause": "표준 발음법 제20항",
+    "formula": "ㄴ + ㄹ / ㄹ + ㄴ → ㄹ·ㄹ",
+    "evidence": { "targetSyllable": 1, "targetJamo": "ㄴ", "triggerSyllable": 2, "triggerJamo": "ㄹ" },
+    "deduce": { "question": "유음 ㄹ 앞에서, 받침 ㄴ은 무슨 소리로 변할까요?", "answerJamo": "ㄹ" },
+    "change": "ㄴ → ㄹ",
+    "reason": "흐르는 소리 ㄹ의 힘에 이끌려 앞의 ㄴ도 ㄹ로 발음된다.",
+    "predict": { "syllables": ["대", "관", "령"], "editSyllable": 1, "answerJamo": "ㄹ" },
+    "transferWords": [
+      { "word": "광한루", "answer": "광할루", "predict": { "syllables": ["광", "한", "루"], "editSyllable": 1, "answerJamo": "ㄹ" } },
+      { "word": "한라산", "answer": "할라산", "predict": { "syllables": ["한", "라", "산"], "editSyllable": 0, "answerJamo": "ㄹ" } }
+    ],
+    "choices": ["대관령", "대괄령", "대관녕", "대괄녕"],
+    "hint": "흐르는 소리 ㄹ 옆에서는 ㄴ도 ㄹ처럼 흘러가요."
+  }
+]

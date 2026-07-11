@@ -16,7 +16,7 @@ export interface FlowState {
 
 export type FlowAction =
   | { type: 'DIALOGUE_DONE' }
-  | { type: 'TAP_JAMO'; syllable: number; role: 'cho' | 'jong'; jamo: string }
+  | { type: 'TAP_JAMO'; syllable: number; role: 'cho' | 'jong' | 'jung'; jamo: string }
   | { type: 'PREDICT_PICK'; jamo: string }
   | { type: 'OPEN_CHOICES' }
   | { type: 'CHOICE_PICK'; word: string }
@@ -44,8 +44,9 @@ export function flowReducer(s: FlowState, a: FlowAction, c: CaseData): FlowState
     case 'TAP_JAMO': {
       if (s.phase !== 'inspect') return s
       const e = c.evidence
+      const triggerRole = e.triggerRole ?? 'cho'
       const isTarget = a.syllable === e.targetSyllable && a.role === 'jong' && a.jamo === e.targetJamo
-      const isTrigger = a.syllable === e.triggerSyllable && a.role === 'cho' && a.jamo === e.triggerJamo
+      const isTrigger = a.syllable === e.triggerSyllable && a.role === triggerRole && a.jamo === e.triggerJamo
       if (!isTarget && !isTrigger) return s
       const found = { target: s.found.target || isTarget, trigger: s.found.trigger || isTrigger }
       return { ...s, found, phase: found.target && found.trigger ? 'predict' : 'inspect' }

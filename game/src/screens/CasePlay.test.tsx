@@ -27,7 +27,7 @@ describe('CasePlay (스모크)', () => {
   beforeEach(() => {
     // shouldAdvanceTime: userEvent 내부 대기(act 플러시 등)가 페이크 타이머와 함께일 때 교착되는 것을 방지.
     vi.useFakeTimers({ shouldAdvanceTime: true })
-    useProgress.setState({ solved: {}, rule: { transferAttempts: 0, transferCorrect: 0 }, streak: null })
+    useProgress.setState({ solved: {}, rules: {}, streak: null })
   })
   afterEach(() => vi.useRealTimers())
 
@@ -59,6 +59,6 @@ describe('CasePlay (스모크)', () => {
     await user.click(screen.getByRole('button', { name: '자모 ㅇ' })) // transfer 정답(먹물→멍물) → verdict
 
     expect(useProgress.getState().solved['nas-001']).toBeDefined()
-    expect(useProgress.getState().rule.transferAttempts).toBe(1) // recordCase가 정확히 1회만 호출됐음을 보증
+    expect(useProgress.getState().rules.nasalization?.attempts).toBe(1) // recordCase가 정확히 1회만 호출됐음을 보증
   })
 })

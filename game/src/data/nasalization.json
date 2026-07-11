@@ -85,23 +85,23 @@
   },
   {
     "id": "nas-005",
-    "word": "밥물",
-    "answer": "밤물",
-    "display": "[밤물]",
+    "word": "잡념",
+    "answer": "잠념",
+    "display": "[잠념]",
     "ruleId": "nasalization",
     "ruleName": "비음화",
     "clause": "표준 발음법 제18항",
     "formula": "ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ",
-    "evidence": { "targetSyllable": 0, "targetJamo": "ㅂ", "triggerSyllable": 1, "triggerJamo": "ㅁ" },
-    "deduce": { "question": "비음 ㅁ 앞에서, 받침 ㅂ은 무슨 소리로 변할까요?", "answerJamo": "ㅁ" },
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㅂ", "triggerSyllable": 1, "triggerJamo": "ㄴ" },
+    "deduce": { "question": "비음 ㄴ 앞에서, 받침 ㅂ은 무슨 소리로 변할까요?", "answerJamo": "ㅁ" },
     "change": "ㅂ → ㅁ",
-    "reason": "비음 ㅁ의 영향을 받아 앞의 ㅂ도 비음 ㅁ으로 변했다.",
-    "predict": { "syllables": ["밥", "물"], "editSyllable": 0, "answerJamo": "ㅁ" },
+    "reason": "비음 ㄴ의 영향을 받아 앞의 ㅂ도 비음 ㅁ으로 변했다.",
+    "predict": { "syllables": ["잡", "념"], "editSyllable": 0, "answerJamo": "ㅁ" },
     "transferWords": [
       { "word": "집념", "answer": "짐념", "predict": { "syllables": ["집", "념"], "editSyllable": 0, "answerJamo": "ㅁ" } },
-      { "word": "밥만", "answer": "밤만", "predict": { "syllables": ["밥", "만"], "editSyllable": 0, "answerJamo": "ㅁ" } }
+      { "word": "십년", "answer": "심년", "predict": { "syllables": ["십", "년"], "editSyllable": 0, "answerJamo": "ㅁ" } }
     ],
-    "choices": ["밥물", "밤물", "방물", "반물"],
+    "choices": ["잡념", "잠념", "장념", "잔념"],
     "hint": "콧소리(ㄴ·ㅁ) 앞에서는 앞의 소리도 콧소리로 변할 수 있어요."
   },
   {

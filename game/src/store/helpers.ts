@@ -1,6 +1,8 @@
-export function masteryPercent(s: { transferAttempts: number; transferCorrect: number }): number {
-  if (s.transferAttempts === 0) return 0
-  return Math.round((s.transferCorrect / s.transferAttempts) * 100)
+export interface RuleStat { attempts: number; correct: number }
+
+export function masteryPercent(s: RuleStat): number {
+  if (s.attempts === 0) return 0
+  return Math.round((s.correct / s.attempts) * 100)
 }
 
 export function nextStreak(
@@ -17,4 +19,27 @@ export function nextStreak(
 
 export function earnedBadges(f: { usedChoices: boolean; deduceFirstTry: boolean; transferFirstTry: boolean }) {
   return { predict: !f.usedChoices, deduce: f.deduceFirstTry, transfer: f.transferFirstTry }
+}
+
+/** 탐정 계급 사다리 — 별(배지) 합계로 승급 */
+export const RANKS = [
+  { title: '견습 탐정', min: 0 },
+  { title: '수습 탐정', min: 6 },
+  { title: '정식 탐정', min: 16 },
+  { title: '특별 수사관', min: 32 },
+  { title: '발음 명탐정', min: 52 },
+] as const
+
+export interface Rank { title: string; min: number; next: { title: string; min: number } | null }
+
+export function rankFor(xp: number): Rank {
+  let cur: { title: string; min: number } = RANKS[0]
+  for (const r of RANKS) if (xp >= r.min) cur = r
+  const next = RANKS.find((r) => r.min > xp) ?? null
+  return { title: cur.title, min: cur.min, next: next ? { title: next.title, min: next.min } : null }
+}
+
+/** solved 맵의 배지 합계 = 경험치 */
+export function totalXp(solved: Record<string, { badges: number }>): number {
+  return Object.values(solved).reduce((sum, r) => sum + r.badges, 0)
 }
