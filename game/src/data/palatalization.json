@@ -1,0 +1,86 @@
+[
+  {
+    "id": "pal-001",
+    "word": "굳이",
+    "answer": "구지",
+    "display": "[구지]",
+    "ruleId": "palatalization",
+    "ruleName": "구개음화",
+    "clause": "표준 발음법 제17항",
+    "formula": "ㄷ·ㅌ 받침 + 모음 ㅣ → ㅈ·ㅊ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄷ", "triggerSyllable": 1, "triggerJamo": "ㅣ", "triggerRole": "jung" },
+    "deduce": { "question": "모음 ㅣ를 만난 받침 ㄷ은 무슨 소리로 미끄러질까요?", "answerJamo": "ㅈ" },
+    "change": "ㄷ → ㅈ",
+    "reason": "받침 ㄷ이 모음 ㅣ를 만나 구개음 ㅈ으로 미끄러진다.",
+    "predict": { "syllables": ["굳", "이"], "editSyllable": 1, "answerJamo": "ㅈ", "role": "cho", "drop": 0 },
+    "transferWords": [
+      { "word": "곧이", "answer": "고지", "predict": { "syllables": ["곧", "이"], "editSyllable": 1, "answerJamo": "ㅈ", "role": "cho", "drop": 0 } },
+      { "word": "맏이", "answer": "마지", "predict": { "syllables": ["맏", "이"], "editSyllable": 1, "answerJamo": "ㅈ", "role": "cho", "drop": 0 } }
+    ],
+    "choices": ["굳이", "구지", "구디", "구치"],
+    "hint": "받침 ㄷ·ㅌ이 모음 ㅣ를 만나면 ㅈ·ㅊ으로 미끄러져요."
+  },
+  {
+    "id": "pal-002",
+    "word": "같이",
+    "answer": "가치",
+    "display": "[가치]",
+    "ruleId": "palatalization",
+    "ruleName": "구개음화",
+    "clause": "표준 발음법 제17항",
+    "formula": "ㄷ·ㅌ 받침 + 모음 ㅣ → ㅈ·ㅊ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㅌ", "triggerSyllable": 1, "triggerJamo": "ㅣ", "triggerRole": "jung" },
+    "deduce": { "question": "모음 ㅣ를 만난 받침 ㅌ은 무슨 소리로 미끄러질까요?", "answerJamo": "ㅊ" },
+    "change": "ㅌ → ㅊ",
+    "reason": "받침 ㅌ이 모음 ㅣ를 만나 구개음 ㅊ으로 미끄러진다.",
+    "predict": { "syllables": ["같", "이"], "editSyllable": 1, "answerJamo": "ㅊ", "role": "cho", "drop": 0 },
+    "transferWords": [
+      { "word": "팥이", "answer": "파치", "predict": { "syllables": ["팥", "이"], "editSyllable": 1, "answerJamo": "ㅊ", "role": "cho", "drop": 0 } },
+      { "word": "붙이다", "answer": "부치다", "predict": { "syllables": ["붙", "이", "다"], "editSyllable": 1, "answerJamo": "ㅊ", "role": "cho", "drop": 0 } }
+    ],
+    "choices": ["같이", "가치", "가티", "가지"],
+    "hint": "받침 ㄷ·ㅌ이 모음 ㅣ를 만나면 ㅈ·ㅊ으로 미끄러져요."
+  },
+  {
+    "id": "pal-003",
+    "word": "미닫이",
+    "answer": "미다지",
+    "display": "[미다지]",
+    "ruleId": "palatalization",
+    "ruleName": "구개음화",
+    "clause": "표준 발음법 제17항",
+    "formula": "ㄷ·ㅌ 받침 + 모음 ㅣ → ㅈ·ㅊ",
+    "evidence": { "targetSyllable": 1, "targetJamo": "ㄷ", "triggerSyllable": 2, "triggerJamo": "ㅣ", "triggerRole": "jung" },
+    "deduce": { "question": "모음 ㅣ를 만난 받침 ㄷ은 무슨 소리로 미끄러질까요?", "answerJamo": "ㅈ" },
+    "change": "ㄷ → ㅈ",
+    "reason": "받침 ㄷ이 모음 ㅣ를 만나 구개음 ㅈ으로 미끄러진다.",
+    "predict": { "syllables": ["미", "닫", "이"], "editSyllable": 2, "answerJamo": "ㅈ", "role": "cho", "drop": 1 },
+    "transferWords": [
+      { "word": "등받이", "answer": "등바지", "predict": { "syllables": ["등", "받", "이"], "editSyllable": 2, "answerJamo": "ㅈ", "role": "cho", "drop": 1 } },
+      { "word": "여닫이", "answer": "여다지", "predict": { "syllables": ["여", "닫", "이"], "editSyllable": 2, "answerJamo": "ㅈ", "role": "cho", "drop": 1 } }
+    ],
+    "choices": ["미닫이", "미다지", "미다디", "미다치"],
+    "hint": "받침 ㄷ·ㅌ이 모음 ㅣ를 만나면 ㅈ·ㅊ으로 미끄러져요."
+  },
+  {
+    "id": "pal-004",
+    "word": "밭이",
+    "answer": "바치",
+    "display": "[바치]",
+    "ruleId": "palatalization",
+    "ruleName": "구개음화",
+    "clause": "표준 발음법 제17항",
+    "formula": "ㄷ·ㅌ 받침 + 모음 ㅣ → ㅈ·ㅊ",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㅌ", "triggerSyllable": 1, "triggerJamo": "ㅣ", "triggerRole": "jung" },
+    "deduce": { "question": "모음 ㅣ를 만난 받침 ㅌ은 무슨 소리로 미끄러질까요?", "answerJamo": "ㅊ" },
+    "change": "ㅌ → ㅊ",
+    "reason": "받침 ㅌ이 모음 ㅣ를 만나 구개음 ㅊ으로 미끄러진다.",
+    "predict": { "syllables": ["밭", "이"], "editSyllable": 1, "answerJamo": "ㅊ", "role": "cho", "drop": 0 },
+    "transferWords": [
+      { "word": "해돋이", "answer": "해도지", "predict": { "syllables": ["해", "돋", "이"], "editSyllable": 2, "answerJamo": "ㅈ", "role": "cho", "drop": 1 } },
+      { "word": "볕이", "answer": "벼치", "predict": { "syllables": ["볕", "이"], "editSyllable": 1, "answerJamo": "ㅊ", "role": "cho", "drop": 0 } }
+    ],
+    "choices": ["밭이", "바치", "바티", "바지"],
+    "hint": "받침 ㄷ·ㅌ이 모음 ㅣ를 만나면 ㅈ·ㅊ으로 미끄러져요."
+  }
+]

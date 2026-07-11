@@ -1,9 +1,27 @@
 import { describe, it, expect } from 'vitest'
-import { masteryPercent, nextStreak, earnedBadges } from './helpers'
+import { masteryPercent, nextStreak, earnedBadges, rankFor, totalXp } from './helpers'
 
 describe('masteryPercent', () => {
-  it('시도 없으면 0', () => expect(masteryPercent({ transferAttempts: 0, transferCorrect: 0 })).toBe(0))
-  it('3/4 → 75', () => expect(masteryPercent({ transferAttempts: 4, transferCorrect: 3 })).toBe(75))
+  it('시도 없으면 0', () => expect(masteryPercent({ attempts: 0, correct: 0 })).toBe(0))
+  it('3/4 → 75', () => expect(masteryPercent({ attempts: 4, correct: 3 })).toBe(75))
+})
+
+describe('rankFor', () => {
+  it('0 → 견습 탐정, 다음 계급 존재', () => {
+    const r = rankFor(0)
+    expect(r.title).toBe('견습 탐정')
+    expect(r.next?.title).toBe('수습 탐정')
+  })
+  it('경계값 16 → 정식 탐정', () => expect(rankFor(16).title).toBe('정식 탐정'))
+  it('최고 계급은 next 없음', () => {
+    const r = rankFor(60)
+    expect(r.title).toBe('발음 명탐정')
+    expect(r.next).toBeNull()
+  })
+})
+
+describe('totalXp', () => {
+  it('배지 합계', () => expect(totalXp({ a: { badges: 3 }, b: { badges: 2 }, c: { badges: 0 } })).toBe(5))
 })
 
 describe('nextStreak', () => {

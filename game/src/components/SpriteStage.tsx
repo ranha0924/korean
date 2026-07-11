@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Sprite } from '../data/types'
+import { ACCENT_HEX, type BgKey, type AccentKey } from '../data/rules'
 
 /**
  * VN 무대: 배경을 듀오톤 인쇄물로 처리(회화풍 AI 티 억제) + 필름 그레인 + 비네트.
@@ -8,18 +9,21 @@ import type { Sprite } from '../data/types'
 export function SpriteStage({
   sprite,
   bg = 'alley',
+  accent = 'gold',
   children,
 }: {
   sprite: Sprite
-  bg?: 'alley' | 'office'
+  bg?: BgKey
+  accent?: AccentKey
   children: ReactNode
 }) {
   return (
     <div className="relative min-h-dvh overflow-hidden bg-night-900">
-      {/* 배경 — 듀오톤 */}
+      {/* 배경 — 듀오톤 + 지역 강조색 틴트 */}
       <div className="absolute inset-0 bg-cover bg-center duo-photo" style={{ backgroundImage: `url('/bg/${bg}.webp')` }} />
       <div className="absolute inset-0 duo-shadow" />
       <div className="absolute inset-0 duo-light" />
+      <div className="absolute inset-0" style={{ background: `radial-gradient(120% 90% at 28% 18%, ${ACCENT_HEX[accent]}44, transparent 68%)`, mixBlendMode: 'soft-light' }} />
 
       {/* 캐릭터 — 좌측 하단, 인쇄물 톤 */}
       <img

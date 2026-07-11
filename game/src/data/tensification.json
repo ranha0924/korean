@@ -1,0 +1,128 @@
+[
+  {
+    "id": "ten-001",
+    "word": "국밥",
+    "answer": "국빱",
+    "display": "[국빱]",
+    "ruleId": "tensification",
+    "ruleName": "된소리되기",
+    "clause": "표준 발음법 제23항",
+    "formula": "ㄱ·ㄷ·ㅂ 받침 뒤 예사소리 → 된소리(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ)",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄱ", "triggerSyllable": 1, "triggerJamo": "ㅂ" },
+    "deduce": { "question": "받침 ㄱ 뒤에서, 예사소리 ㅂ은 무슨 소리로 변할까요?", "answerJamo": "ㅃ" },
+    "change": "ㅂ → ㅃ",
+    "reason": "받침 ㄱ에 막힌 뒤, 예사소리 ㅂ이 된소리 ㅃ으로 터진다.",
+    "predict": { "syllables": ["국", "밥"], "editSyllable": 1, "answerJamo": "ㅃ", "role": "cho" },
+    "transferWords": [
+      { "word": "식당", "answer": "식땅", "predict": { "syllables": ["식", "당"], "editSyllable": 1, "answerJamo": "ㄸ", "role": "cho" } },
+      { "word": "갑자기", "answer": "갑짜기", "predict": { "syllables": ["갑", "자", "기"], "editSyllable": 1, "answerJamo": "ㅉ", "role": "cho" } }
+    ],
+    "choices": ["국밥", "국빱", "궁밥", "국팝"],
+    "hint": "받침 ㄱ·ㄷ·ㅂ 뒤의 예사소리는 딱딱한 된소리로 변해요."
+  },
+  {
+    "id": "ten-002",
+    "word": "학교",
+    "answer": "학꾜",
+    "display": "[학꾜]",
+    "ruleId": "tensification",
+    "ruleName": "된소리되기",
+    "clause": "표준 발음법 제23항",
+    "formula": "ㄱ·ㄷ·ㅂ 받침 뒤 예사소리 → 된소리(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ)",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄱ", "triggerSyllable": 1, "triggerJamo": "ㄱ" },
+    "deduce": { "question": "받침 ㄱ 뒤에서, 예사소리 ㄱ은 무슨 소리로 변할까요?", "answerJamo": "ㄲ" },
+    "change": "ㄱ → ㄲ",
+    "reason": "받침 ㄱ에 막힌 뒤, 예사소리 ㄱ이 된소리 ㄲ으로 터진다.",
+    "predict": { "syllables": ["학", "교"], "editSyllable": 1, "answerJamo": "ㄲ", "role": "cho" },
+    "transferWords": [
+      { "word": "색시", "answer": "색씨", "predict": { "syllables": ["색", "시"], "editSyllable": 1, "answerJamo": "ㅆ", "role": "cho" } },
+      { "word": "학점", "answer": "학쩜", "predict": { "syllables": ["학", "점"], "editSyllable": 1, "answerJamo": "ㅉ", "role": "cho" } }
+    ],
+    "choices": ["학교", "학꾜", "항교", "악꾜"],
+    "hint": "받침 ㄱ·ㄷ·ㅂ 뒤의 예사소리는 딱딱한 된소리로 변해요."
+  },
+  {
+    "id": "ten-003",
+    "word": "국수",
+    "answer": "국쑤",
+    "display": "[국쑤]",
+    "ruleId": "tensification",
+    "ruleName": "된소리되기",
+    "clause": "표준 발음법 제23항",
+    "formula": "ㄱ·ㄷ·ㅂ 받침 뒤 예사소리 → 된소리(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ)",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄱ", "triggerSyllable": 1, "triggerJamo": "ㅅ" },
+    "deduce": { "question": "받침 ㄱ 뒤에서, 예사소리 ㅅ은 무슨 소리로 변할까요?", "answerJamo": "ㅆ" },
+    "change": "ㅅ → ㅆ",
+    "reason": "받침 ㄱ에 막힌 뒤, 예사소리 ㅅ이 된소리 ㅆ으로 터진다.",
+    "predict": { "syllables": ["국", "수"], "editSyllable": 1, "answerJamo": "ㅆ", "role": "cho" },
+    "transferWords": [
+      { "word": "접다", "answer": "접따", "predict": { "syllables": ["접", "다"], "editSyllable": 1, "answerJamo": "ㄸ", "role": "cho" } },
+      { "word": "깍두기", "answer": "깍뚜기", "predict": { "syllables": ["깍", "두", "기"], "editSyllable": 1, "answerJamo": "ㄸ", "role": "cho" } }
+    ],
+    "choices": ["국수", "국쑤", "궁수", "국쭈"],
+    "hint": "받침 ㄱ·ㄷ·ㅂ 뒤의 예사소리는 딱딱한 된소리로 변해요."
+  },
+  {
+    "id": "ten-004",
+    "word": "접시",
+    "answer": "접씨",
+    "display": "[접씨]",
+    "ruleId": "tensification",
+    "ruleName": "된소리되기",
+    "clause": "표준 발음법 제23항",
+    "formula": "ㄱ·ㄷ·ㅂ 받침 뒤 예사소리 → 된소리(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ)",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㅂ", "triggerSyllable": 1, "triggerJamo": "ㅅ" },
+    "deduce": { "question": "받침 ㅂ 뒤에서, 예사소리 ㅅ은 무슨 소리로 변할까요?", "answerJamo": "ㅆ" },
+    "change": "ㅅ → ㅆ",
+    "reason": "받침 ㅂ에 막힌 뒤, 예사소리 ㅅ이 된소리 ㅆ으로 터진다.",
+    "predict": { "syllables": ["접", "시"], "editSyllable": 1, "answerJamo": "ㅆ", "role": "cho" },
+    "transferWords": [
+      { "word": "국자", "answer": "국짜", "predict": { "syllables": ["국", "자"], "editSyllable": 1, "answerJamo": "ㅉ", "role": "cho" } },
+      { "word": "밥상", "answer": "밥쌍", "predict": { "syllables": ["밥", "상"], "editSyllable": 1, "answerJamo": "ㅆ", "role": "cho" } }
+    ],
+    "choices": ["접시", "접씨", "점시", "접치"],
+    "hint": "받침 ㄱ·ㄷ·ㅂ 뒤의 예사소리는 딱딱한 된소리로 변해요."
+  },
+  {
+    "id": "ten-005",
+    "word": "걱정",
+    "answer": "걱쩡",
+    "display": "[걱쩡]",
+    "ruleId": "tensification",
+    "ruleName": "된소리되기",
+    "clause": "표준 발음법 제23항",
+    "formula": "ㄱ·ㄷ·ㅂ 받침 뒤 예사소리 → 된소리(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ)",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄱ", "triggerSyllable": 1, "triggerJamo": "ㅈ" },
+    "deduce": { "question": "받침 ㄱ 뒤에서, 예사소리 ㅈ은 무슨 소리로 변할까요?", "answerJamo": "ㅉ" },
+    "change": "ㅈ → ㅉ",
+    "reason": "받침 ㄱ에 막힌 뒤, 예사소리 ㅈ이 된소리 ㅉ으로 터진다.",
+    "predict": { "syllables": ["걱", "정"], "editSyllable": 1, "answerJamo": "ㅉ", "role": "cho" },
+    "transferWords": [
+      { "word": "각도", "answer": "각또", "predict": { "syllables": ["각", "도"], "editSyllable": 1, "answerJamo": "ㄸ", "role": "cho" } },
+      { "word": "답장", "answer": "답짱", "predict": { "syllables": ["답", "장"], "editSyllable": 1, "answerJamo": "ㅉ", "role": "cho" } }
+    ],
+    "choices": ["걱정", "걱쩡", "것정", "걱청"],
+    "hint": "받침 ㄱ·ㄷ·ㅂ 뒤의 예사소리는 딱딱한 된소리로 변해요."
+  },
+  {
+    "id": "ten-006",
+    "word": "낙지",
+    "answer": "낙찌",
+    "display": "[낙찌]",
+    "ruleId": "tensification",
+    "ruleName": "된소리되기",
+    "clause": "표준 발음법 제23항",
+    "formula": "ㄱ·ㄷ·ㅂ 받침 뒤 예사소리 → 된소리(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ)",
+    "evidence": { "targetSyllable": 0, "targetJamo": "ㄱ", "triggerSyllable": 1, "triggerJamo": "ㅈ" },
+    "deduce": { "question": "받침 ㄱ 뒤에서, 예사소리 ㅈ은 무슨 소리로 변할까요?", "answerJamo": "ㅉ" },
+    "change": "ㅈ → ㅉ",
+    "reason": "받침 ㄱ에 막힌 뒤, 예사소리 ㅈ이 된소리 ㅉ으로 터진다.",
+    "predict": { "syllables": ["낙", "지"], "editSyllable": 1, "answerJamo": "ㅉ", "role": "cho" },
+    "transferWords": [
+      { "word": "떡국", "answer": "떡꾹", "predict": { "syllables": ["떡", "국"], "editSyllable": 1, "answerJamo": "ㄲ", "role": "cho" } },
+      { "word": "학생", "answer": "학쌩", "predict": { "syllables": ["학", "생"], "editSyllable": 1, "answerJamo": "ㅆ", "role": "cho" } }
+    ],
+    "choices": ["낙지", "낙찌", "낭지", "낙치"],
+    "hint": "받침 ㄱ·ㄷ·ㅂ 뒤의 예사소리는 딱딱한 된소리로 변해요."
+  }
+]

@@ -26,3 +26,29 @@ export function replaceJong(syllable: string, jong: string): string {
   const { cho, jung } = decompose(syllable)
   return compose(cho, jung, jong)
 }
+
+export function replaceCho(syllable: string, cho: string): string {
+  const { jung, jong } = decompose(syllable)
+  return compose(cho, jung, jong)
+}
+
+/**
+ * 예측 편집을 적용해 표면형 단어를 만든다.
+ * editSyllable 의 role(받침/첫소리)을 jamo 로 바꾸고, drop 이 있으면 그 음절의 받침을 없앤다(구개음화 앞받침 이동).
+ */
+export function applyEdit(
+  syllables: string[],
+  editSyllable: number,
+  role: 'cho' | 'jong',
+  jamo: string,
+  drop?: number,
+): string {
+  return syllables
+    .map((s, i) => {
+      let out = s
+      if (i === editSyllable) out = role === 'cho' ? replaceCho(out, jamo) : replaceJong(out, jamo)
+      if (drop != null && i === drop) out = replaceJong(out, '')
+      return out
+    })
+    .join('')
+}

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useReducer, useState } from 'react'
 import type { CaseData, Sprite } from '../data/types'
 import { flowReducer, initialFlow, type FlowAction } from '../store/caseFlow'
-import { defaultScenes, REACTIONS } from '../data/scenes'
+import { defaultScenes, reactionsFor } from '../data/scenes'
+import { RULES } from '../data/rules'
 import { useProgress } from '../store/progress'
 import { earnedBadges } from '../store/helpers'
 import { SpriteStage } from '../components/SpriteStage'
@@ -22,8 +23,10 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
   const [recorded, setRecorded] = useState(false)
   const recordCase = useProgress((p) => p.recordCase)
 
+  const rule = RULES[c.ruleId]
   const transfer = c.transferWords[0]
   const scenes = useMemo(() => defaultScenes(c, transfer.word), [c, transfer.word])
+  const reactions = useMemo(() => reactionsFor(c), [c])
 
   // 스프라이트 4종을 사건 진입 시 미리 로드 — 국면 전환(idle→thinking→smile/frown) 시 깜빡임·지연 방지
   useEffect(() => {
@@ -58,11 +61,11 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
     if (recorded) return
     setRecorded(true)
     const n = Number(badges.predict) + Number(badges.deduce) + Number(badges.transfer)
-    recordCase(c.id, n, { attempts: 1, correct: s.transferDone ? 1 : 0 }, new Date().toISOString().slice(0, 10))
+    recordCase(c.id, c.ruleId, n, s.transferDone, { attempts: 1, correct: s.transferDone ? 1 : 0 }, new Date().toISOString().slice(0, 10))
   }, [s.phase, recorded]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <SpriteStage sprite={sprite}>
+    <SpriteStage sprite={sprite} bg={rule.region.bg} accent={rule.region.accent}>
       {/* 상단 바 — 페이퍼 탭 */}
       <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-4 py-3 md:px-7 md:py-4">
         <button
@@ -83,16 +86,16 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
               onTap={(syllable, role, jamo) => dispatch({ type: 'TAP_JAMO', syllable, role, jamo })} />
           )}
           {s.phase === 'predict' && (
-            <PredictBuilder spec={c.predict} lastWrong={s.predictWrong}
+            <PredictBuilder spec={c.predict} lastWrong={s.predictWrong} palette={rule.palette}
               onPick={(jamo) => dispatch({ type: 'PREDICT_PICK', jamo })}
               onOpenChoices={() => { dispatch({ type: 'OPEN_CHOICES' }); setShowChoices(true) }} />
           )}
           {s.phase === 'deduce' && (
-            <DeducePanel question={c.deduce.question} lastWrong={s.deduceWrong}
+            <DeducePanel question={c.deduce.question} lastWrong={s.deduceWrong} palette={rule.palette}
               onPick={(jamo) => dispatch({ type: 'DEDUCE_PICK', jamo })} />
           )}
           {s.phase === 'transfer' && (
-            <PredictBuilder spec={transfer.predict} lastWrong={0}
+            <PredictBuilder spec={transfer.predict} lastWrong={0} palette={rule.palette}
               onPick={(jamo) => dispatch({ type: 'TRANSFER_PICK', jamo })} />
           )}
           {s.phase === 'verdict' && (
@@ -106,7 +109,7 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
         {s.reaction && s.phase !== 'verdict' ? (
           <DialogueBox
             key={`r-${s.reaction}-${s.predictWrong + s.deduceWrong + s.transferWrong}`}
-            lines={[REACTIONS[s.reaction]]} onSpriteChange={setSprite} onAllDone={() => {}} />
+            lines={[reactions[s.reaction]]} onSpriteChange={setSprite} onAllDone={() => {}} />
         ) : s.phase === 'intro' ? (
           <DialogueBox key="intro" lines={scenes.intro} onSpriteChange={setSprite}
             onAllDone={() => dispatch({ type: 'DIALOGUE_DONE' })} />
