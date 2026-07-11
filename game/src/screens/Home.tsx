@@ -15,7 +15,7 @@ export function Home({ onSelect }: { onSelect: (c: CaseData) => void }) {
   return (
     <div className="relative min-h-dvh overflow-hidden bg-night-900 text-parch">
       {/* 책상 배경 — 듀오톤 인쇄물 처리 */}
-      <div className="absolute inset-0 bg-cover bg-center duo-photo" style={{ backgroundImage: "url('/bg/office.png')" }} />
+      <div className="absolute inset-0 bg-cover bg-center duo-photo" style={{ backgroundImage: "url('/bg/office.webp')" }} />
       <div className="absolute inset-0 duo-shadow" />
       <div className="absolute inset-0 duo-light" />
       <div className="absolute inset-0 film-grain" />
@@ -23,9 +23,11 @@ export function Home({ onSelect }: { onSelect: (c: CaseData) => void }) {
 
       {/* 캐릭터 — 우측 고정. 도시에는 우측 여백(lg:pr)으로 겹침을 원천 차단 */}
       <img
-        src="/sprites/sori_idle.png"
+        src="/sprites/sori_idle.webp"
         alt=""
         aria-hidden="true"
+        decoding="async"
+        fetchPriority="high"
         className="case-photo pointer-events-none fixed bottom-0 right-0 z-10 hidden h-[86dvh] max-w-none object-contain object-bottom opacity-95 drop-shadow-[0_14px_34px_rgba(0,0,0,.6)] lg:block"
       />
 

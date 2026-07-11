@@ -25,6 +25,14 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
   const transfer = c.transferWords[0]
   const scenes = useMemo(() => defaultScenes(c, transfer.word), [c, transfer.word])
 
+  // 스프라이트 4종을 사건 진입 시 미리 로드 — 국면 전환(idle→thinking→smile/frown) 시 깜빡임·지연 방지
+  useEffect(() => {
+    for (const s of ['idle', 'thinking', 'smile', 'frown'] as const) {
+      const img = new Image()
+      img.src = `/sprites/sori_${s}.webp`
+    }
+  }, [])
+
   function dispatch(a: FlowAction) {
     const before = s.phase
     const after = flowReducer(s, a, c)
