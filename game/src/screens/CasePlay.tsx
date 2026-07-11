@@ -1,0 +1,105 @@
+import { useEffect, useMemo, useReducer, useState } from 'react'
+import type { CaseData, Sprite } from '../data/types'
+import { flowReducer, initialFlow, type FlowAction } from '../store/caseFlow'
+import { defaultScenes, REACTIONS } from '../data/scenes'
+import { useProgress } from '../store/progress'
+import { earnedBadges } from '../store/helpers'
+import { SpriteStage } from '../components/SpriteStage'
+import { DialogueBox } from '../components/DialogueBox'
+import { WordInspect } from '../components/WordInspect'
+import { PredictBuilder } from '../components/PredictBuilder'
+import { ChoiceModal } from '../components/ChoiceModal'
+import { DeducePanel } from '../components/DeducePanel'
+import { VerdictCard } from '../components/VerdictCard'
+import { blip, buzz, stamp } from '../lib/audio'
+
+export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
+  const [s, rawDispatch] = useReducer((st: ReturnType<typeof initialFlow>, a: FlowAction) => flowReducer(st, a, c), undefined, initialFlow)
+  const [sprite, setSprite] = useState<Sprite>('idle')
+  const [showChoices, setShowChoices] = useState(false)
+  const [recorded, setRecorded] = useState(false)
+  const recordCase = useProgress((p) => p.recordCase)
+
+  const transfer = c.transferWords[0]
+  const scenes = useMemo(() => defaultScenes(c, transfer.word), [c, transfer.word])
+
+  function dispatch(a: FlowAction) {
+    const before = s.phase
+    const after = flowReducer(s, a, c)
+    // 효과음: 국면 전진=blip, 오답 리액션=buzz, 판결 도달=stamp
+    if (after.phase === 'verdict' && before !== 'verdict') stamp()
+    else if (after.phase !== before) blip()
+    else if (after.reaction && after.reaction !== s.reaction) buzz()
+    rawDispatch(a)
+  }
+
+  const badges = earnedBadges({
+    usedChoices: s.usedChoices,
+    deduceFirstTry: s.deduceWrong === 0,
+    transferFirstTry: s.transferDone && s.transferWrong === 0,
+  })
+
+  // 판결 도달 시 1회 기록 — 렌더 중 side effect 금지, effect에서만
+  useEffect(() => {
+    if (s.phase !== 'verdict' || recorded) return
+    setRecorded(true)
+    const n = Number(badges.predict) + Number(badges.deduce) + Number(badges.transfer)
+    recordCase(c.id, n, { attempts: 1, correct: s.transferDone ? 1 : 0 }, new Date().toISOString().slice(0, 10))
+  }, [s.phase, recorded]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <SpriteStage sprite={sprite}>
+      <header className="flex items-center justify-between text-ivory/80">
+        <button onClick={onExit} className="text-sm">← 수사 본부</button>
+        <div className="font-mono text-xs tracking-widest">CASE {c.id.toUpperCase()}</div>
+      </header>
+
+      <main className="my-4 flex-1 space-y-4">
+        {(s.phase === 'inspect' || s.phase === 'predict' || s.phase === 'deduce') && (
+          <WordInspect word={c.word} found={s.found} evidence={c.evidence}
+            onTap={(syllable, role, jamo) => dispatch({ type: 'TAP_JAMO', syllable, role, jamo })} />
+        )}
+        {s.phase === 'predict' && (
+          <PredictBuilder spec={c.predict} lastWrong={s.predictWrong}
+            onPick={(jamo) => dispatch({ type: 'PREDICT_PICK', jamo })}
+            onOpenChoices={() => { dispatch({ type: 'OPEN_CHOICES' }); setShowChoices(true) }} />
+        )}
+        {s.phase === 'deduce' && (
+          <DeducePanel question={c.deduce.question} lastWrong={s.deduceWrong}
+            onPick={(jamo) => dispatch({ type: 'DEDUCE_PICK', jamo })} />
+        )}
+        {s.phase === 'transfer' && (
+          <PredictBuilder spec={transfer.predict} lastWrong={0}
+            onPick={(jamo) => dispatch({ type: 'TRANSFER_PICK', jamo })} />
+        )}
+        {s.phase === 'verdict' && (
+          <VerdictCard c={c} badges={badges} transferDone={s.transferDone} onNext={onExit} />
+        )}
+      </main>
+
+      {/* 대화창은 한 번에 정확히 1개: 리액션이 있으면 리액션, 없으면 국면 안내. key로 리마운트 리셋. */}
+      <footer>
+        {s.reaction && s.phase !== 'verdict' ? (
+          <DialogueBox
+            key={`r-${s.reaction}-${s.predictWrong + s.deduceWrong + s.transferWrong}`}
+            lines={[REACTIONS[s.reaction]]} onSpriteChange={setSprite} onAllDone={() => {}} />
+        ) : s.phase === 'intro' ? (
+          <DialogueBox key="intro" lines={scenes.intro} onSpriteChange={setSprite}
+            onAllDone={() => dispatch({ type: 'DIALOGUE_DONE' })} />
+        ) : s.phase === 'predict' ? (
+          <DialogueBox key="inspect" lines={scenes.inspect} onSpriteChange={setSprite} onAllDone={() => {}} />
+        ) : s.phase === 'deduce' ? (
+          <DialogueBox key="deduce" lines={scenes.deduce} onSpriteChange={setSprite} onAllDone={() => {}} />
+        ) : s.phase === 'transfer' ? (
+          <DialogueBox key="transfer" lines={scenes.transfer} onSpriteChange={setSprite} onAllDone={() => {}} />
+        ) : null}
+      </footer>
+
+      {showChoices && (
+        <ChoiceModal choices={c.choices}
+          onPick={(word) => { setShowChoices(false); dispatch({ type: 'CHOICE_PICK', word }) }}
+          onClose={() => setShowChoices(false)} />
+      )}
+    </SpriteStage>
+  )
+}
