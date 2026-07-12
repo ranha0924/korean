@@ -7,7 +7,14 @@ export type Role = 'cho' | 'jong'
 export type TriggerRole = 'cho' | 'jung'
 
 /** 발음 규칙(지역) 식별자 */
-export type RuleId = 'nasalization' | 'liquidization' | 'tensification' | 'palatalization'
+export type RuleId =
+  | 'nasalization'
+  | 'liquidization'
+  | 'tensification'
+  | 'palatalization'
+  | 'aspiration'
+  | 'linking'
+  | 'rnasal'
 
 export interface PredictSpec {
   syllables: string[]      // 원형 음절 배열, 예: ["국","물"]

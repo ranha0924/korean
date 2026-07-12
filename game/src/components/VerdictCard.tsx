@@ -1,7 +1,10 @@
+import { useEffect, useState } from 'react'
 import type { CaseData } from '../data/types'
+import { speechSupported } from '../lib/speech'
 import { Paper, Kicker } from './ui/Paper'
 import { Stamp } from './ui/Stamp'
 import { Icon } from './ui/Icon'
+import { SpeakButton } from './ui/SpeakButton'
 
 interface Props {
   c: CaseData
@@ -11,6 +14,9 @@ interface Props {
 }
 
 export function VerdictCard({ c, badges, transferDone, onNext }: Props) {
+  const [canSpeak, setCanSpeak] = useState(false)
+  useEffect(() => setCanSpeak(speechSupported()), [])
+
   const badge = (on: boolean, label: string) => (
     <div
       className={`flex items-center justify-center gap-1 border px-2 py-1 text-meta font-bold ${on ? 'border-gold-deep text-gold-deep' : 'border-edge text-ink-faint'}`}
@@ -35,6 +41,17 @@ export function VerdictCard({ c, badges, transferDone, onNext }: Props) {
         <div className="flex justify-between gap-3"><dt className="font-bold text-ink-soft">변화</dt><dd className="font-bold text-stamp-deep">{c.change}</dd></div>
         <div><dt className="font-bold text-ink-soft">이유</dt><dd className="mt-0.5 text-ink-soft">{c.reason}</dd></div>
       </dl>
+
+      {canSpeak && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-dashed border-edge pt-3">
+          <span className="inline-flex items-center gap-1 text-meta font-bold text-ink-soft">
+            <Icon name="volume" size={13} /> 듣고 비교
+          </span>
+          <SpeakButton text={c.word} mode="citation" label="글자대로" />
+          <Icon name="chevron" size={13} className="-rotate-90 text-ink-faint" />
+          <SpeakButton text={c.answer} mode="connected" label="실제 발음" tone="accent" />
+        </div>
+      )}
 
       <div
         className="my-3 rotate-[-1.5deg] border-2 border-double border-stamp p-2 text-center font-extrabold tracking-tight text-stamp"

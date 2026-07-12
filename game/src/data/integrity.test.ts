@@ -10,6 +10,13 @@ const RULE_SETS: Record<string, { target: string[]; trigger: string[]; answer: s
   liquidization: { target: ['ㄴ', 'ㄹ'], trigger: ['ㄴ', 'ㄹ'], answer: ['ㄹ'] },
   tensification: { target: ['ㄱ', 'ㄷ', 'ㅂ'], trigger: ['ㄱ', 'ㄷ', 'ㅂ', 'ㅅ', 'ㅈ'], answer: ['ㄲ', 'ㄸ', 'ㅃ', 'ㅆ', 'ㅉ'] },
   palatalization: { target: ['ㄷ', 'ㅌ'], trigger: ['ㅣ'], answer: ['ㅈ', 'ㅊ'] },
+  aspiration: { target: ['ㅎ', 'ㄱ', 'ㄷ', 'ㅂ'], trigger: ['ㄱ', 'ㄷ', 'ㅈ', 'ㅎ'], answer: ['ㅋ', 'ㅌ', 'ㅍ', 'ㅊ'] },
+  linking: {
+    target: ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ'],
+    trigger: ['ㅏ', 'ㅐ', 'ㅓ', 'ㅔ', 'ㅗ', 'ㅜ', 'ㅡ', 'ㅣ', 'ㅕ', 'ㅛ', 'ㅠ'],
+    answer: ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ'],
+  },
+  rnasal: { target: ['ㅁ', 'ㅇ'], trigger: ['ㄹ'], answer: ['ㄴ'] },
 }
 
 function surface(p: PredictSpec): string {
