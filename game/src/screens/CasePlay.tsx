@@ -31,12 +31,13 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
   const scenes = useMemo(() => defaultScenes(c, transfer.word), [c, transfer.word])
   const reactions = useMemo(() => reactionsFor(c), [c])
 
-  // 스프라이트 4종을 사건 진입 시 미리 로드 — 국면 전환(idle→thinking→smile/frown) 시 깜빡임·지연 방지
+  // 소리·강 반장 스프라이트를 사건 진입 시 미리 로드 — 화자·표정 전환 시 깜빡임·지연 방지
   useEffect(() => {
-    for (const s of ['idle', 'thinking', 'smile', 'frown'] as const) {
-      const img = new Image()
-      img.src = `/sprites/sori_${s}.webp`
-    }
+    for (const who of ['sori', 'chief'] as const)
+      for (const s of ['idle', 'thinking', 'smile', 'frown'] as const) {
+        const img = new Image()
+        img.src = `/sprites/${who}_${s}.webp`
+      }
   }, [])
 
   function dispatch(a: FlowAction) {
