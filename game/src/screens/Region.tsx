@@ -2,7 +2,7 @@ import type { CaseData, RuleId } from '../data/types'
 import { RULES } from '../data/rules'
 import { casesByRule } from '../data/cases'
 import { useProgress } from '../store/progress'
-import { masteryPercent } from '../store/helpers'
+import { masteryPercent, GRADE_META } from '../store/helpers'
 import { ruleStat } from '../store/progress'
 import { Kicker } from '../components/ui/Paper'
 import { Stamp } from '../components/ui/Stamp'
@@ -71,7 +71,17 @@ export function Region({
               <div className="mt-2 min-h-6">
                 {cleared ? (
                   <div className="flex items-center gap-1.5">
-                    <Stamp tone="solved" rotate={-5} className="text-meta">해결</Stamp>
+                    {done.grade ? (
+                      <span
+                        className={`inline-flex h-5 w-5 items-center justify-center border-2 text-xs font-black ${GRADE_META[done.grade].ring} ${GRADE_META[done.grade].text}`}
+                        style={{ borderRadius: 'var(--radius-sm)' }}
+                        aria-label={`평점 ${done.grade}`}
+                      >
+                        {done.grade}
+                      </span>
+                    ) : (
+                      <Stamp tone="solved" rotate={-5} className="text-meta">해결</Stamp>
+                    )}
                     <span className="flex" aria-label={`배지 ${done.badges}/3`}>
                       {[0, 1, 2].map((k) => (
                         <Icon key={k} name={k < done.badges ? 'star' : 'star-off'} size={13}

@@ -1,6 +1,12 @@
 import type { ReactNode } from 'react'
-import type { Sprite } from '../data/types'
+import type { Character, Sprite } from '../data/types'
 import { ACCENT_HEX, type BgKey, type AccentKey } from '../data/rules'
+
+/** 화자별 스프라이트 경로 — 소리·팀장 모두 4표정(idle/thinking/smile/frown) */
+function spriteSrc(character: Character, sprite: Sprite): string {
+  const who = character === 'chief' ? 'chief' : 'sori'
+  return `/sprites/${who}_${sprite}.webp`
+}
 
 /**
  * VN 무대: 배경을 듀오톤 인쇄물로 처리(회화풍 AI 티 억제) + 필름 그레인 + 비네트.
@@ -8,11 +14,13 @@ import { ACCENT_HEX, type BgKey, type AccentKey } from '../data/rules'
  */
 export function SpriteStage({
   sprite,
+  character = 'sori',
   bg = 'alley',
   accent = 'gold',
   children,
 }: {
   sprite: Sprite
+  character?: Character
   bg?: BgKey
   accent?: AccentKey
   children: ReactNode
@@ -25,11 +33,11 @@ export function SpriteStage({
       <div className="absolute inset-0 duo-light" />
       <div className="absolute inset-0" style={{ background: `radial-gradient(120% 90% at 28% 18%, ${ACCENT_HEX[accent]}44, transparent 68%)`, mixBlendMode: 'soft-light' }} />
 
-      {/* 캐릭터 — 좌측 하단, 인쇄물 톤 */}
+      {/* 캐릭터 — 좌측 하단, 인쇄물 톤 (화자에 따라 소리/팀장 교체) */}
       <img
-        key={sprite}
-        src={`/sprites/sori_${sprite}.webp`}
-        alt={`소리 (${sprite})`}
+        key={`${character}-${sprite}`}
+        src={spriteSrc(character, sprite)}
+        alt={character === 'chief' ? '팀장' : `소리 (${sprite})`}
         decoding="async"
         className="case-photo pointer-events-none absolute bottom-0 left-0 h-[50dvh] max-w-none origin-bottom-left object-contain object-left-bottom opacity-95 drop-shadow-[0_12px_34px_rgba(0,0,0,.6)] animate-[spritein_.3s_cubic-bezier(.2,.8,.2,1)] md:h-[80dvh] md:-left-6 lg:h-[86dvh]"
       />

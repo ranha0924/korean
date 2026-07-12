@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useReducer, useState } from 'react'
-import type { CaseData, Sprite } from '../data/types'
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import type { CaseData, Character, Sprite } from '../data/types'
 import { flowReducer, initialFlow, type FlowAction } from '../store/caseFlow'
-import { defaultScenes, reactionsFor } from '../data/scenes'
+import { defaultScenes, reactionsFor, chiefVerdict } from '../data/scenes'
 import { RULES } from '../data/rules'
 import { useProgress } from '../store/progress'
-import { earnedBadges } from '../store/helpers'
+import { earnedBadges, gradeFor } from '../store/helpers'
 import { SpriteStage } from '../components/SpriteStage'
 import { DialogueBox } from '../components/DialogueBox'
 import { WordInspect } from '../components/WordInspect'
@@ -19,8 +19,11 @@ import { blip, buzz, stamp } from '../lib/audio'
 export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
   const [s, rawDispatch] = useReducer((st: ReturnType<typeof initialFlow>, a: FlowAction) => flowReducer(st, a, c), undefined, initialFlow)
   const [sprite, setSprite] = useState<Sprite>('idle')
+  const [character, setCharacter] = useState<Character>('sori')
   const [showChoices, setShowChoices] = useState(false)
   const [recorded, setRecorded] = useState(false)
+  const [seconds, setSeconds] = useState(0)
+  const startAt = useRef(Date.now())
   const recordCase = useProgress((p) => p.recordCase)
 
   const rule = RULES[c.ruleId]
@@ -53,6 +56,8 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
     deduceFirstTry: s.deduceWrong === 0,
     transferFirstTry: s.transferDone && s.transferWrong === 0,
   })
+  const wrong = s.predictWrong + s.deduceWrong + s.transferWrong
+  const grade = gradeFor({ ...badges, wrong, cleared: s.transferDone })
 
   // 판결 도달 시 1회 기록 + 표정 마무리(해결=웃음, 미제=찡그림) — 렌더 중 side effect 금지, effect에서만
   useEffect(() => {
@@ -60,12 +65,13 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
     setSprite(s.transferDone ? 'smile' : 'frown')
     if (recorded) return
     setRecorded(true)
+    setSeconds(Math.round((Date.now() - startAt.current) / 1000))
     const n = Number(badges.predict) + Number(badges.deduce) + Number(badges.transfer)
-    recordCase(c.id, c.ruleId, n, s.transferDone, { attempts: 1, correct: s.transferDone ? 1 : 0 }, new Date().toISOString().slice(0, 10))
+    recordCase(c.id, c.ruleId, n, s.transferDone, grade, { attempts: 1, correct: s.transferDone ? 1 : 0 }, new Date().toISOString().slice(0, 10))
   }, [s.phase, recorded]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <SpriteStage sprite={sprite} bg={rule.region.bg} accent={rule.region.accent}>
+    <SpriteStage sprite={sprite} character={character} bg={rule.region.bg} accent={rule.region.accent}>
       {/* 상단 바 — 페이퍼 탭 */}
       <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-4 py-3 md:px-7 md:py-4">
         <button
@@ -99,7 +105,7 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
               onPick={(jamo) => dispatch({ type: 'TRANSFER_PICK', jamo })} />
           )}
           {s.phase === 'verdict' && (
-            <VerdictCard c={c} badges={badges} transferDone={s.transferDone} onNext={onExit} />
+            <VerdictCard c={c} badges={badges} grade={grade} seconds={seconds} transferDone={s.transferDone} onNext={onExit} />
           )}
         </div>
       </div>
@@ -109,18 +115,20 @@ export function CasePlay({ c, onExit }: { c: CaseData; onExit: () => void }) {
         {s.reaction && s.phase !== 'verdict' ? (
           <DialogueBox
             key={`r-${s.reaction}-${s.predictWrong + s.deduceWrong + s.transferWrong}`}
-            lines={[reactions[s.reaction]]} onSpriteChange={setSprite} onAllDone={() => {}} />
+            lines={[reactions[s.reaction]]} onSpriteChange={setSprite} onCharChange={setCharacter} onAllDone={() => {}} />
         ) : s.phase === 'intro' ? (
-          <DialogueBox key="intro" lines={scenes.intro} onSpriteChange={setSprite}
+          <DialogueBox key="intro" lines={scenes.intro} onSpriteChange={setSprite} onCharChange={setCharacter}
             onAllDone={() => dispatch({ type: 'DIALOGUE_DONE' })} />
         ) : s.phase === 'inspect' ? (
-          <DialogueBox key="inspecthint" lines={scenes.inspectHint} onSpriteChange={setSprite} onAllDone={() => {}} />
+          <DialogueBox key="inspecthint" lines={scenes.inspectHint} onSpriteChange={setSprite} onCharChange={setCharacter} onAllDone={() => {}} />
         ) : s.phase === 'predict' ? (
-          <DialogueBox key="inspect" lines={scenes.inspect} onSpriteChange={setSprite} onAllDone={() => {}} />
+          <DialogueBox key="inspect" lines={scenes.inspect} onSpriteChange={setSprite} onCharChange={setCharacter} onAllDone={() => {}} />
         ) : s.phase === 'deduce' ? (
-          <DialogueBox key="deduce" lines={scenes.deduce} onSpriteChange={setSprite} onAllDone={() => {}} />
+          <DialogueBox key="deduce" lines={scenes.deduce} onSpriteChange={setSprite} onCharChange={setCharacter} onAllDone={() => {}} />
         ) : s.phase === 'transfer' ? (
-          <DialogueBox key="transfer" lines={scenes.transfer} onSpriteChange={setSprite} onAllDone={() => {}} />
+          <DialogueBox key="transfer" lines={scenes.transfer} onSpriteChange={setSprite} onCharChange={setCharacter} onAllDone={() => {}} />
+        ) : s.phase === 'verdict' ? (
+          <DialogueBox key="verdict-chief" lines={[chiefVerdict(s.transferDone)]} onSpriteChange={setSprite} onCharChange={setCharacter} onAllDone={() => {}} />
         ) : null}
       </div>
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { masteryPercent, nextStreak, earnedBadges, rankFor, totalXp } from './helpers'
+import { masteryPercent, nextStreak, earnedBadges, rankFor, totalXp, gradeFor, betterGrade } from './helpers'
 
 describe('masteryPercent', () => {
   it('시도 없으면 0', () => expect(masteryPercent({ attempts: 0, correct: 0 })).toBe(0))
@@ -40,4 +40,24 @@ describe('earnedBadges', () => {
       .toEqual({ predict: true, deduce: true, transfer: true }))
   it('용의자 좁히기 사용 → 예측 배지 상실', () =>
     expect(earnedBadges({ usedChoices: true, deduceFirstTry: true, transferFirstTry: true }).predict).toBe(false))
+})
+
+describe('gradeFor', () => {
+  const perfect = { predict: true, deduce: true, transfer: true }
+  it('완벽(3배지·무오답) → S', () =>
+    expect(gradeFor({ ...perfect, wrong: 0, cleared: true })).toBe('S'))
+  it('전이 실패 → C(미제)', () =>
+    expect(gradeFor({ ...perfect, wrong: 0, cleared: false })).toBe('C'))
+  it('3배지지만 오답 1 → A', () =>
+    expect(gradeFor({ ...perfect, wrong: 1, cleared: true })).toBe('A'))
+  it('배지 2·오답 1 → A', () =>
+    expect(gradeFor({ predict: true, deduce: false, transfer: true, wrong: 1, cleared: true })).toBe('A'))
+  it('배지 1·오답 다수 → B', () =>
+    expect(gradeFor({ predict: false, deduce: false, transfer: true, wrong: 3, cleared: true })).toBe('B'))
+})
+
+describe('betterGrade', () => {
+  it('기록 없으면 새 평점', () => expect(betterGrade(undefined, 'B')).toBe('B'))
+  it('더 높은 쪽 유지 (A vs S → S)', () => expect(betterGrade('A', 'S')).toBe('S'))
+  it('낮은 새 평점은 무시 (S vs B → S)', () => expect(betterGrade('S', 'B')).toBe('S'))
 })

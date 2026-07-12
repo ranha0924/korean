@@ -1,21 +1,24 @@
 import { useEffect, useState } from 'react'
 import type { CaseData } from '../data/types'
 import { speechSupported } from '../lib/speech'
+import { GRADE_META, type Grade } from '../store/helpers'
 import { Paper, Kicker } from './ui/Paper'
-import { Stamp } from './ui/Stamp'
 import { Icon } from './ui/Icon'
 import { SpeakButton } from './ui/SpeakButton'
 
 interface Props {
   c: CaseData
   badges: { predict: boolean; deduce: boolean; transfer: boolean }
+  grade: Grade
+  seconds?: number
   transferDone: boolean
   onNext: () => void
 }
 
-export function VerdictCard({ c, badges, transferDone, onNext }: Props) {
+export function VerdictCard({ c, badges, grade, seconds, transferDone, onNext }: Props) {
   const [canSpeak, setCanSpeak] = useState(false)
   useEffect(() => setCanSpeak(speechSupported()), [])
+  const g = GRADE_META[grade]
 
   const badge = (on: boolean, label: string) => (
     <div
@@ -27,11 +30,15 @@ export function VerdictCard({ c, badges, transferDone, onNext }: Props) {
   )
   return (
     <Paper className="relative overflow-hidden p-5 text-ink">
-      {/* 판결 도장 */}
-      <div className="pointer-events-none absolute right-4 top-4">
-        <Stamp tone={transferDone ? 'solved' : 'red'} slam rotate={-11} className="text-lg">
-          {transferDone ? '해결' : '미제'}
-        </Stamp>
+      {/* 사건 평점 도장 */}
+      <div className="pointer-events-none absolute right-3 top-3 flex flex-col items-center">
+        <div
+          className={`stamp-slam flex h-16 w-16 items-center justify-center border-4 bg-paper text-4xl font-black ${g.ring} ${g.text}`}
+          style={{ borderRadius: '999px' }}
+        >
+          {grade}
+        </div>
+        <span className={`mt-1 text-xs font-extrabold ${g.text}`}>{g.label}</span>
       </div>
 
       <Kicker>판결문 · VERDICT</Kicker>
@@ -68,6 +75,10 @@ export function VerdictCard({ c, badges, transferDone, onNext }: Props) {
           <Icon name="alert" size={15} /> 미제 사건 — 새 단어 적용(전이)에 실패했어요. 재수사가 필요해요.
         </div>
       )}
+
+      {seconds ? (
+        <div className="mb-2 text-center font-type text-meta text-ink-faint">수사 시간 {seconds}초</div>
+      ) : null}
 
       <div className="mb-3 grid grid-cols-3 gap-2">
         {badge(badges.predict, '예측')}{badge(badges.deduce, '도출')}{badge(badges.transfer, '전이')}

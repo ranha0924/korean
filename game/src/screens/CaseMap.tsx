@@ -11,11 +11,19 @@ import { DossierLayout } from '../components/DossierLayout'
 export function CaseMap({
   onEnterRegion,
   onArchive,
+  onVillains,
+  onBoss,
 }: {
   onEnterRegion: (ruleId: RuleId) => void
   onArchive: () => void
+  onVillains: () => void
+  onBoss: () => void
 }) {
-  const { solved, streak } = useProgress()
+  const { solved, streak, bossCleared } = useProgress()
+  const allCleared = RULE_ORDER.every((r) => {
+    const cs = casesByRule(r)
+    return cs.length > 0 && cs.every((c) => solved[c.id]?.cleared)
+  })
   const xp = totalXp(solved)
   const rank = rankFor(xp)
   const rankProgress = rank.next ? Math.min(1, (xp - rank.min) / (rank.next.min - rank.min)) : 1
@@ -90,19 +98,45 @@ export function CaseMap({
         })}
       </main>
 
-      {/* 미제 보관소 */}
-      <button
-        onClick={onArchive}
-        className="mt-3 flex w-full items-center justify-between border border-edge bg-manila-deep/60 px-4 py-3 text-left transition hover:bg-manila-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep"
-        style={{ borderRadius: 'var(--radius-sm)' }}
-      >
-        <span className="inline-flex items-center gap-2 font-bold text-ink">
-          <Icon name="alert" size={17} className="text-stamp-deep" /> 미제 사건 보관소
-        </span>
-        <span className="font-type text-meta text-ink-soft">
-          {coldCases.length > 0 ? `미제 ${coldCases.length}건 · 재수사` : '약점 분석'}
-        </span>
-      </button>
+      {/* 최종 사건 — 전 지역 검거 시 해금 */}
+      {allCleared && (
+        <button
+          onClick={onBoss}
+          className="mt-4 flex w-full items-center justify-between border-2 border-gold bg-night-800 px-4 py-3.5 text-left text-parch shadow-[0_0_30px_-8px_var(--color-gold)] transition hover:bg-night-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          style={{ borderRadius: 'var(--radius-sm)' }}
+        >
+          <span className="inline-flex items-center gap-2 font-black">
+            <Icon name="alert" size={18} className="text-gold" /> 최종 사건 — 소리 도둑
+          </span>
+          <span className="font-type text-meta text-parch-soft">{bossCleared ? '검거 완료 · 재대치' : '흑막 대치'}</span>
+        </button>
+      )}
+
+      {/* 수배 파일 + 미제 보관소 */}
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <button
+          onClick={onVillains}
+          className="flex w-full items-center justify-between border border-edge bg-manila-deep/60 px-4 py-3 text-left transition hover:bg-manila-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep"
+          style={{ borderRadius: 'var(--radius-sm)' }}
+        >
+          <span className="inline-flex items-center gap-2 font-bold text-ink">
+            <Icon name="search" size={17} className="text-ink-soft" /> 수배 파일
+          </span>
+          <span className="font-type text-meta text-ink-soft">범인 도감</span>
+        </button>
+        <button
+          onClick={onArchive}
+          className="flex w-full items-center justify-between border border-edge bg-manila-deep/60 px-4 py-3 text-left transition hover:bg-manila-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep"
+          style={{ borderRadius: 'var(--radius-sm)' }}
+        >
+          <span className="inline-flex items-center gap-2 font-bold text-ink">
+            <Icon name="alert" size={17} className="text-stamp-deep" /> 미제 보관소
+          </span>
+          <span className="font-type text-meta text-ink-soft">
+            {coldCases.length > 0 ? `미제 ${coldCases.length}건` : '약점 분석'}
+          </span>
+        </button>
+      </div>
     </DossierLayout>
   )
 }
