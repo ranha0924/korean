@@ -37,7 +37,7 @@ export function SpriteStage({
       <img
         key={`${character}-${sprite}`}
         src={spriteSrc(character, sprite)}
-        alt={character === 'chief' ? '팀장' : `소리 (${sprite})`}
+        alt={character === 'chief' ? '강 반장' : `소리 (${sprite})`}
         decoding="async"
         className="case-photo pointer-events-none absolute bottom-0 left-0 h-[50dvh] max-w-none origin-bottom-left object-contain object-left-bottom opacity-95 drop-shadow-[0_12px_34px_rgba(0,0,0,.6)] animate-[spritein_.3s_cubic-bezier(.2,.8,.2,1)] md:h-[80dvh] md:-left-6 lg:h-[86dvh]"
       />

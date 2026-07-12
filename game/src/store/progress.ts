@@ -9,7 +9,7 @@ interface ProgressState {
   solved: Record<string, CaseResult>          // caseId → 결과 (cleared=전이 성공)
   rules: Partial<Record<RuleId, RuleStat>>     // 규칙별 전이 통계 (약점 분석)
   streak: { lastDay: string; count: number } | null
-  playerName: string                           // 팀장(플레이어) 이름 — 첫 실행에 입력
+  playerName: string                           // 탐정(플레이어) 이름 — 첫 실행에 입력
   setPlayerName(name: string): void
   bossCleared: boolean                         // 흑막(소리 도둑) 검거 여부
   clearBoss(): void
