@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { CaseData, RuleId } from './data/types'
 import { useProgress } from './store/progress'
 import { CaseMap } from './screens/CaseMap'
@@ -20,6 +20,15 @@ type View =
 export default function App() {
   const playerName = useProgress((p) => p.playerName)
   const [view, setView] = useState<View>({ screen: 'map' })
+
+  // 캐릭터 스프라이트 프리로드 — 앱 시작(인사 발령·지도) 때 미리 받아 첫 사건에서 강 반장/소리 즉시 표시
+  useEffect(() => {
+    for (const who of ['sori', 'chief'] as const)
+      for (const s of ['idle', 'thinking', 'smile', 'frown'] as const) {
+        const img = new Image()
+        img.src = `/sprites/${who}_${s}.webp`
+      }
+  }, [])
 
   // 첫 실행 — 팀장 이름을 받기 전엔 인사 발령 화면
   if (!playerName) return <NameEntry />
