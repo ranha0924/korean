@@ -13,10 +13,11 @@ describe('josa', () => {
 })
 
 describe('defaultScenes 조사 일치', () => {
+  // intro[0]=팀장 독백, intro[1]=소리 신고 보고
   it("국물 intro → '국물'이라는", () =>
-    expect(defaultScenes(국물, '먹물').intro[0].line).toContain("'국물'이라는"))
+    expect(defaultScenes(국물, '먹물').intro[1].line).toContain("'국물'이라는"))
   it("업무 intro → '업무'라는", () =>
-    expect(defaultScenes(업무, '입문').intro[0].line).toContain("'업무'라는"))
+    expect(defaultScenes(업무, '입문').intro[1].line).toContain("'업무'라는"))
   it("받침 전이어 → '먹물'은요?", () =>
     expect(defaultScenes(국물, '먹물').transfer[0].line).toContain("'먹물'은요?"))
   it("모음 끝 전이어 → '막내'는요?", () =>

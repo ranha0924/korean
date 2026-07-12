@@ -1,6 +1,9 @@
 export type Sprite = 'idle' | 'thinking' | 'smile' | 'frown'
 
-export interface SceneLine { speaker: string; line: string; sprite: Sprite }
+/** 화자 캐릭터 — sori(조수) / chief(팀장=플레이어) */
+export type Character = 'sori' | 'chief'
+
+export interface SceneLine { speaker: string; line: string; sprite: Sprite; char?: Character }
 
 /** 표면 변화가 일어나는 자리 / 단서 탭 위치 */
 export type Role = 'cho' | 'jong'

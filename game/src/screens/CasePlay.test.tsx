@@ -13,12 +13,14 @@ function finishTyping() {
   act(() => { vi.advanceTimersByTime(5000) })
 }
 
-/** intro(2줄) 대사를 끝까지 진행시켜 inspect 국면(증거 칩 등장)까지 이동한다. */
+/** intro(3줄: 팀장 독백 + 소리 2줄) 대사를 끝까지 진행시켜 inspect 국면(증거 칩 등장)까지 이동한다. */
 async function advanceIntro(user: ReturnType<typeof userEvent.setup>) {
   finishTyping()
   await user.click(screen.getByRole('button', { name: '대사 진행' })) // 줄1 완성 → 줄2로
   finishTyping()
-  await user.click(screen.getByRole('button', { name: '대사 진행' })) // 줄2 완성 → DIALOGUE_DONE
+  await user.click(screen.getByRole('button', { name: '대사 진행' })) // 줄2 완성 → 줄3으로
+  finishTyping()
+  await user.click(screen.getByRole('button', { name: '대사 진행' })) // 줄3 완성 → DIALOGUE_DONE
 }
 
 // audio.ts는 try/catch로 new AudioContext()를 감싸므로 jsdom(미구현)에서도 조용히 무시된다 — 별도 모킹 불필요.
