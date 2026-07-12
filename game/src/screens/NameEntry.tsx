@@ -22,8 +22,8 @@ export function NameEntry() {
           발음 수사대에 오신 것을 환영합니다
         </h1>
         <p className="mt-2 text-ink-soft">
-          오늘부터 당신이 이 수사대의 <b className="text-ink">팀장</b>입니다.
-          글자 뒤에 숨은 소리의 진실을 파헤쳐 주세요. 먼저, 성함을 남겨 주세요.
+          오늘부터 당신은 이 수사대의 <b className="text-ink">탐정</b>입니다.
+          강 반장의 지시를 받아, 글자 뒤에 숨은 소리의 진실을 파헤쳐 주세요. 먼저, 성함을 남겨 주세요.
         </p>
       </header>
 
@@ -31,7 +31,7 @@ export function NameEntry() {
         onSubmit={(e) => { e.preventDefault(); submit() }}
         className="mt-6 border-t border-dashed border-edge pt-5"
       >
-        <label htmlFor="pc-name" className="kicker">팀장 성명</label>
+        <label htmlFor="pc-name" className="kicker">탐정 성명</label>
         <input
           id="pc-name"
           value={name}

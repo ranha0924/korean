@@ -6,8 +6,8 @@ import { RULES } from './rules'
 export type Phase5 = 'intro' | 'inspect' | 'inspectHint' | 'deduce' | 'transfer' | 'verdict'
 
 const L = (line: string, sprite: Sprite): SceneLine => ({ speaker: SPEAKER, line, sprite })
-/** 팀장(플레이어) 독백 대사 — 표시 이름은 렌더 시 플레이어 이름으로 대체된다. */
-const C = (line: string, sprite: Sprite): SceneLine => ({ speaker: '팀장', line, sprite, char: 'chief' })
+/** 강 반장(팀장 NPC) 대사 — 표시 이름은 DialogueBox에서 '강 반장'으로 고정된다. */
+const C = (line: string, sprite: Sprite): SceneLine => ({ speaker: '강 반장', line, sprite, char: 'chief' })
 
 /** 마지막 글자의 받침 유무로 조사를 고른다: josa('국물','이라는','라는') → '이라는' */
 export function josa(word: string, withJong: string, withoutJong: string): string {
@@ -25,7 +25,7 @@ export function defaultScenes(c: CaseData, transferWord: string): Record<Phase5,
   const askSpot = c.predict.role === 'cho' ? '바뀌는 첫소리' : '바뀌는 받침'
   return {
     intro: [
-      C(`흠…. '${c.word}'. 글자와 소리가 어긋난 사건이라. 이번 건은 내가 직접 파헤친다.`, 'thinking'),
+      C(`흠…. '${c.word}' 사건이라. 글자와 소리가 어긋났군. 자네가 맡게, 탐정.`, 'thinking'),
       L(`탐정님, 신고가 들어왔어요. '${c.word}'${josa(c.word, '이라는', '라는')} 단어인데… 소리가 글자와 다르대요.`, 'idle'),
       L(`단어를 눌러서 수상한 부분을 찾아볼까요?`, 'thinking'),
     ],

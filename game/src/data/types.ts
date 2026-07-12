@@ -1,6 +1,6 @@
 export type Sprite = 'idle' | 'thinking' | 'smile' | 'frown'
 
-/** 화자 캐릭터 — sori(조수) / chief(팀장=플레이어) */
+/** 화자 캐릭터 — sori(조수) / chief(강 반장, 팀장 NPC). 플레이어(탐정)는 화면에 등장하지 않는다. */
 export type Character = 'sori' | 'chief'
 
 export interface SceneLine { speaker: string; line: string; sprite: Sprite; char?: Character }

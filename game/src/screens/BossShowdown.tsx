@@ -50,7 +50,7 @@ export function BossShowdown({ onExit }: { onExit: () => void }) {
             <div className="stamp stamp-solved stamp-slam mx-auto mb-3 text-title">검거</div>
             <h1 className="text-display font-black text-parch">사건 종결</h1>
             <p className="mt-3 leading-relaxed text-parch-soft">
-              {playerName ? `${playerName} 팀장님, ` : ''}마침내 ‘소리 도둑’을 붙잡았습니다.
+              {playerName ? `${playerName} 탐정님, ` : ''}마침내 ‘소리 도둑’을 붙잡았습니다.
               글자 뒤에 숨어 소리를 훔치던 모든 사건의 배후가, 당신의 손에 검거됐어요.
             </p>
           </>

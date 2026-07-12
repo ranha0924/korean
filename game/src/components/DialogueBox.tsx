@@ -12,9 +12,9 @@ interface Props {
   onCharChange?: (c: Character) => void
 }
 
-/** 대사 속 '탐정님' 호칭을 플레이어(팀장) 이름으로 개인화 */
+/** 대사 속 '탐정님' 호칭을 플레이어(탐정) 이름으로 개인화 */
 function personalize(text: string, name: string): string {
-  return text.replace(/탐정님/g, name ? `${name} 팀장님` : '팀장님')
+  return name ? text.replace(/탐정님/g, `${name} 탐정님`) : text
 }
 
 /** 하단 풀폭 VN 대화 바 — 이름표 탭 + 타자기 대사 + 캐릭터별 블립. 클릭: 타이핑 스킵 / 다음 줄 / 종료. */
@@ -24,7 +24,7 @@ export function DialogueBox({ lines, onAllDone, onSpriteChange, onCharChange }: 
   const line = lines[Math.min(idx, lines.length - 1)]
   const char: Character = line.char ?? 'sori'
   const text = personalize(line.line, playerName)
-  const speaker = char === 'chief' ? (playerName ? `${playerName} 팀장` : '팀장') : line.speaker
+  const speaker = char === 'chief' ? '강 반장' : line.speaker
   const tw = useTypewriter(text)
 
   // 스프라이트·화자는 현재 줄에 맞춤 — 렌더 중 부모 setState 금지, effect에서만
