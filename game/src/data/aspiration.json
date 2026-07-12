@@ -1,0 +1,707 @@
+[
+  {
+    "id": "asp-001",
+    "word": "좋고",
+    "answer": "조코",
+    "display": "[조코]",
+    "ruleId": "aspiration",
+    "ruleName": "격음화",
+    "clause": "표준 발음법 제12항",
+    "formula": "ㅎ + ㄱ·ㄷ·ㅂ·ㅈ → ㅋ·ㅌ·ㅍ·ㅊ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅎ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㄱ"
+    },
+    "deduce": {
+      "question": "받침 ㅎ과 ㄱ이 부딪치면 무슨 거센소리로 터질까요?",
+      "answerJamo": "ㅋ"
+    },
+    "change": "ㅎ+ㄱ → ㅋ",
+    "reason": "ㅎ과 ㄱ이 거세게 부딪쳐 거센소리 ㅋ으로 터졌다.",
+    "predict": {
+      "syllables": [
+        "좋",
+        "고"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㅋ",
+      "role": "cho",
+      "drop": 0
+    },
+    "transferWords": [
+      {
+        "word": "좋군",
+        "answer": "조쿤",
+        "predict": {
+          "syllables": [
+            "좋",
+            "군"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅋ",
+          "role": "cho",
+          "drop": 0
+        }
+      },
+      {
+        "word": "파랗고",
+        "answer": "파라코",
+        "predict": {
+          "syllables": [
+            "파",
+            "랗",
+            "고"
+          ],
+          "editSyllable": 2,
+          "answerJamo": "ㅋ",
+          "role": "cho",
+          "drop": 1
+        }
+      }
+    ],
+    "choices": [
+      "좋고",
+      "조코",
+      "조고",
+      "조꼬"
+    ],
+    "hint": "ㅎ은 ㄱ·ㄷ·ㅂ·ㅈ과 만나면 거센소리 ㅋ·ㅌ·ㅍ·ㅊ으로 터져요."
+  },
+  {
+    "id": "asp-002",
+    "word": "국화",
+    "answer": "구콰",
+    "display": "[구콰]",
+    "ruleId": "aspiration",
+    "ruleName": "격음화",
+    "clause": "표준 발음법 제12항",
+    "formula": "ㅎ + ㄱ·ㄷ·ㅂ·ㅈ → ㅋ·ㅌ·ㅍ·ㅊ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㄱ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㅎ"
+    },
+    "deduce": {
+      "question": "받침 ㄱ과 ㅎ이 부딪치면 무슨 거센소리로 터질까요?",
+      "answerJamo": "ㅋ"
+    },
+    "change": "ㄱ+ㅎ → ㅋ",
+    "reason": "ㄱ과 ㅎ이 거세게 부딪쳐 거센소리 ㅋ으로 터졌다.",
+    "predict": {
+      "syllables": [
+        "국",
+        "화"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㅋ",
+      "role": "cho",
+      "drop": 0
+    },
+    "transferWords": [
+      {
+        "word": "벽화",
+        "answer": "벼콰",
+        "predict": {
+          "syllables": [
+            "벽",
+            "화"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅋ",
+          "role": "cho",
+          "drop": 0
+        }
+      },
+      {
+        "word": "학회",
+        "answer": "하쾨",
+        "predict": {
+          "syllables": [
+            "학",
+            "회"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅋ",
+          "role": "cho",
+          "drop": 0
+        }
+      }
+    ],
+    "choices": [
+      "국화",
+      "구콰",
+      "구화",
+      "구가"
+    ],
+    "hint": "ㅎ은 ㄱ·ㄷ·ㅂ·ㅈ과 만나면 거센소리 ㅋ·ㅌ·ㅍ·ㅊ으로 터져요."
+  },
+  {
+    "id": "asp-003",
+    "word": "축하",
+    "answer": "추카",
+    "display": "[추카]",
+    "ruleId": "aspiration",
+    "ruleName": "격음화",
+    "clause": "표준 발음법 제12항",
+    "formula": "ㅎ + ㄱ·ㄷ·ㅂ·ㅈ → ㅋ·ㅌ·ㅍ·ㅊ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㄱ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㅎ"
+    },
+    "deduce": {
+      "question": "받침 ㄱ과 ㅎ이 부딪치면 무슨 거센소리로 터질까요?",
+      "answerJamo": "ㅋ"
+    },
+    "change": "ㄱ+ㅎ → ㅋ",
+    "reason": "ㄱ과 ㅎ이 거세게 부딪쳐 거센소리 ㅋ으로 터졌다.",
+    "predict": {
+      "syllables": [
+        "축",
+        "하"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㅋ",
+      "role": "cho",
+      "drop": 0
+    },
+    "transferWords": [
+      {
+        "word": "숙환",
+        "answer": "수콴",
+        "predict": {
+          "syllables": [
+            "숙",
+            "환"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅋ",
+          "role": "cho",
+          "drop": 0
+        }
+      },
+      {
+        "word": "어떡해",
+        "answer": "어떠캐",
+        "predict": {
+          "syllables": [
+            "어",
+            "떡",
+            "해"
+          ],
+          "editSyllable": 2,
+          "answerJamo": "ㅋ",
+          "role": "cho",
+          "drop": 1
+        }
+      }
+    ],
+    "choices": [
+      "축하",
+      "추카",
+      "추가",
+      "추까"
+    ],
+    "hint": "ㅎ은 ㄱ·ㄷ·ㅂ·ㅈ과 만나면 거센소리 ㅋ·ㅌ·ㅍ·ㅊ으로 터져요."
+  },
+  {
+    "id": "asp-004",
+    "word": "백화점",
+    "answer": "배콰점",
+    "display": "[배콰점]",
+    "ruleId": "aspiration",
+    "ruleName": "격음화",
+    "clause": "표준 발음법 제12항",
+    "formula": "ㅎ + ㄱ·ㄷ·ㅂ·ㅈ → ㅋ·ㅌ·ㅍ·ㅊ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㄱ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㅎ"
+    },
+    "deduce": {
+      "question": "받침 ㄱ과 ㅎ이 부딪치면 무슨 거센소리로 터질까요?",
+      "answerJamo": "ㅋ"
+    },
+    "change": "ㄱ+ㅎ → ㅋ",
+    "reason": "ㄱ과 ㅎ이 거세게 부딪쳐 거센소리 ㅋ으로 터졌다.",
+    "predict": {
+      "syllables": [
+        "백",
+        "화",
+        "점"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㅋ",
+      "role": "cho",
+      "drop": 0
+    },
+    "transferWords": [
+      {
+        "word": "막히다",
+        "answer": "마키다",
+        "predict": {
+          "syllables": [
+            "막",
+            "히",
+            "다"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅋ",
+          "role": "cho",
+          "drop": 0
+        }
+      },
+      {
+        "word": "썩히다",
+        "answer": "써키다",
+        "predict": {
+          "syllables": [
+            "썩",
+            "히",
+            "다"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅋ",
+          "role": "cho",
+          "drop": 0
+        }
+      }
+    ],
+    "choices": [
+      "백화점",
+      "배콰점",
+      "배화점",
+      "백와점"
+    ],
+    "hint": "ㅎ은 ㄱ·ㄷ·ㅂ·ㅈ과 만나면 거센소리 ㅋ·ㅌ·ㅍ·ㅊ으로 터져요."
+  },
+  {
+    "id": "asp-005",
+    "word": "좋다",
+    "answer": "조타",
+    "display": "[조타]",
+    "ruleId": "aspiration",
+    "ruleName": "격음화",
+    "clause": "표준 발음법 제12항",
+    "formula": "ㅎ + ㄱ·ㄷ·ㅂ·ㅈ → ㅋ·ㅌ·ㅍ·ㅊ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅎ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㄷ"
+    },
+    "deduce": {
+      "question": "받침 ㅎ과 ㄷ이 부딪치면 무슨 거센소리로 터질까요?",
+      "answerJamo": "ㅌ"
+    },
+    "change": "ㅎ+ㄷ → ㅌ",
+    "reason": "ㅎ과 ㄷ이 거세게 부딪쳐 거센소리 ㅌ으로 터졌다.",
+    "predict": {
+      "syllables": [
+        "좋",
+        "다"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㅌ",
+      "role": "cho",
+      "drop": 0
+    },
+    "transferWords": [
+      {
+        "word": "놓다",
+        "answer": "노타",
+        "predict": {
+          "syllables": [
+            "놓",
+            "다"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅌ",
+          "role": "cho",
+          "drop": 0
+        }
+      },
+      {
+        "word": "빨갛다",
+        "answer": "빨가타",
+        "predict": {
+          "syllables": [
+            "빨",
+            "갛",
+            "다"
+          ],
+          "editSyllable": 2,
+          "answerJamo": "ㅌ",
+          "role": "cho",
+          "drop": 1
+        }
+      }
+    ],
+    "choices": [
+      "좋다",
+      "조타",
+      "조다",
+      "졷따"
+    ],
+    "hint": "ㅎ은 ㄱ·ㄷ·ㅂ·ㅈ과 만나면 거센소리 ㅋ·ㅌ·ㅍ·ㅊ으로 터져요."
+  },
+  {
+    "id": "asp-006",
+    "word": "맏형",
+    "answer": "마텽",
+    "display": "[마텽]",
+    "ruleId": "aspiration",
+    "ruleName": "격음화",
+    "clause": "표준 발음법 제12항",
+    "formula": "ㅎ + ㄱ·ㄷ·ㅂ·ㅈ → ㅋ·ㅌ·ㅍ·ㅊ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㄷ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㅎ"
+    },
+    "deduce": {
+      "question": "받침 ㄷ과 ㅎ이 부딪치면 무슨 거센소리로 터질까요?",
+      "answerJamo": "ㅌ"
+    },
+    "change": "ㄷ+ㅎ → ㅌ",
+    "reason": "ㄷ과 ㅎ이 거세게 부딪쳐 거센소리 ㅌ으로 터졌다.",
+    "predict": {
+      "syllables": [
+        "맏",
+        "형"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㅌ",
+      "role": "cho",
+      "drop": 0
+    },
+    "transferWords": [
+      {
+        "word": "못하다",
+        "answer": "모타다",
+        "predict": {
+          "syllables": [
+            "못",
+            "하",
+            "다"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅌ",
+          "role": "cho",
+          "drop": 0
+        }
+      },
+      {
+        "word": "닫히다",
+        "answer": "다티다",
+        "predict": {
+          "syllables": [
+            "닫",
+            "히",
+            "다"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅌ",
+          "role": "cho",
+          "drop": 0
+        }
+      }
+    ],
+    "choices": [
+      "맏형",
+      "마텽",
+      "마형",
+      "맏평"
+    ],
+    "hint": "ㅎ은 ㄱ·ㄷ·ㅂ·ㅈ과 만나면 거센소리 ㅋ·ㅌ·ㅍ·ㅊ으로 터져요."
+  },
+  {
+    "id": "asp-007",
+    "word": "좋지",
+    "answer": "조치",
+    "display": "[조치]",
+    "ruleId": "aspiration",
+    "ruleName": "격음화",
+    "clause": "표준 발음법 제12항",
+    "formula": "ㅎ + ㄱ·ㄷ·ㅂ·ㅈ → ㅋ·ㅌ·ㅍ·ㅊ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅎ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㅈ"
+    },
+    "deduce": {
+      "question": "받침 ㅎ과 ㅈ이 부딪치면 무슨 거센소리로 터질까요?",
+      "answerJamo": "ㅊ"
+    },
+    "change": "ㅎ+ㅈ → ㅊ",
+    "reason": "ㅎ과 ㅈ이 거세게 부딪쳐 거센소리 ㅊ으로 터졌다.",
+    "predict": {
+      "syllables": [
+        "좋",
+        "지"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㅊ",
+      "role": "cho",
+      "drop": 0
+    },
+    "transferWords": [
+      {
+        "word": "맞히다",
+        "answer": "마치다",
+        "predict": {
+          "syllables": [
+            "맞",
+            "히",
+            "다"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅊ",
+          "role": "cho",
+          "drop": 0
+        }
+      },
+      {
+        "word": "꽂히다",
+        "answer": "꼬치다",
+        "predict": {
+          "syllables": [
+            "꽂",
+            "히",
+            "다"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅊ",
+          "role": "cho",
+          "drop": 0
+        }
+      }
+    ],
+    "choices": [
+      "좋지",
+      "조치",
+      "조지",
+      "조찌"
+    ],
+    "hint": "ㅎ은 ㄱ·ㄷ·ㅂ·ㅈ과 만나면 거센소리 ㅋ·ㅌ·ㅍ·ㅊ으로 터져요."
+  },
+  {
+    "id": "asp-008",
+    "word": "잡히다",
+    "answer": "자피다",
+    "display": "[자피다]",
+    "ruleId": "aspiration",
+    "ruleName": "격음화",
+    "clause": "표준 발음법 제12항",
+    "formula": "ㅎ + ㄱ·ㄷ·ㅂ·ㅈ → ㅋ·ㅌ·ㅍ·ㅊ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅂ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㅎ"
+    },
+    "deduce": {
+      "question": "받침 ㅂ과 ㅎ이 부딪치면 무슨 거센소리로 터질까요?",
+      "answerJamo": "ㅍ"
+    },
+    "change": "ㅂ+ㅎ → ㅍ",
+    "reason": "ㅂ과 ㅎ이 거세게 부딪쳐 거센소리 ㅍ으로 터졌다.",
+    "predict": {
+      "syllables": [
+        "잡",
+        "히",
+        "다"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㅍ",
+      "role": "cho",
+      "drop": 0
+    },
+    "transferWords": [
+      {
+        "word": "좁히다",
+        "answer": "조피다",
+        "predict": {
+          "syllables": [
+            "좁",
+            "히",
+            "다"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅍ",
+          "role": "cho",
+          "drop": 0
+        }
+      },
+      {
+        "word": "뽑히다",
+        "answer": "뽀피다",
+        "predict": {
+          "syllables": [
+            "뽑",
+            "히",
+            "다"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅍ",
+          "role": "cho",
+          "drop": 0
+        }
+      }
+    ],
+    "choices": [
+      "잡히다",
+      "자피다",
+      "자비다",
+      "잡이다"
+    ],
+    "hint": "ㅎ은 ㄱ·ㄷ·ㅂ·ㅈ과 만나면 거센소리 ㅋ·ㅌ·ㅍ·ㅊ으로 터져요."
+  },
+  {
+    "id": "asp-009",
+    "word": "입학",
+    "answer": "이팍",
+    "display": "[이팍]",
+    "ruleId": "aspiration",
+    "ruleName": "격음화",
+    "clause": "표준 발음법 제12항",
+    "formula": "ㅎ + ㄱ·ㄷ·ㅂ·ㅈ → ㅋ·ㅌ·ㅍ·ㅊ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅂ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㅎ"
+    },
+    "deduce": {
+      "question": "받침 ㅂ과 ㅎ이 부딪치면 무슨 거센소리로 터질까요?",
+      "answerJamo": "ㅍ"
+    },
+    "change": "ㅂ+ㅎ → ㅍ",
+    "reason": "ㅂ과 ㅎ이 거세게 부딪쳐 거센소리 ㅍ으로 터졌다.",
+    "predict": {
+      "syllables": [
+        "입",
+        "학"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㅍ",
+      "role": "cho",
+      "drop": 0
+    },
+    "transferWords": [
+      {
+        "word": "급행",
+        "answer": "그팽",
+        "predict": {
+          "syllables": [
+            "급",
+            "행"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅍ",
+          "role": "cho",
+          "drop": 0
+        }
+      },
+      {
+        "word": "잡화",
+        "answer": "자퐈",
+        "predict": {
+          "syllables": [
+            "잡",
+            "화"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅍ",
+          "role": "cho",
+          "drop": 0
+        }
+      }
+    ],
+    "choices": [
+      "입학",
+      "이팍",
+      "이박",
+      "입악"
+    ],
+    "hint": "ㅎ은 ㄱ·ㄷ·ㅂ·ㅈ과 만나면 거센소리 ㅋ·ㅌ·ㅍ·ㅊ으로 터져요."
+  },
+  {
+    "id": "asp-010",
+    "word": "급히",
+    "answer": "그피",
+    "display": "[그피]",
+    "ruleId": "aspiration",
+    "ruleName": "격음화",
+    "clause": "표준 발음법 제12항",
+    "formula": "ㅎ + ㄱ·ㄷ·ㅂ·ㅈ → ㅋ·ㅌ·ㅍ·ㅊ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅂ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㅎ"
+    },
+    "deduce": {
+      "question": "받침 ㅂ과 ㅎ이 부딪치면 무슨 거센소리로 터질까요?",
+      "answerJamo": "ㅍ"
+    },
+    "change": "ㅂ+ㅎ → ㅍ",
+    "reason": "ㅂ과 ㅎ이 거세게 부딪쳐 거센소리 ㅍ으로 터졌다.",
+    "predict": {
+      "syllables": [
+        "급",
+        "히"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㅍ",
+      "role": "cho",
+      "drop": 0
+    },
+    "transferWords": [
+      {
+        "word": "곱하기",
+        "answer": "고파기",
+        "predict": {
+          "syllables": [
+            "곱",
+            "하",
+            "기"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅍ",
+          "role": "cho",
+          "drop": 0
+        }
+      },
+      {
+        "word": "굽히다",
+        "answer": "구피다",
+        "predict": {
+          "syllables": [
+            "굽",
+            "히",
+            "다"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㅍ",
+          "role": "cho",
+          "drop": 0
+        }
+      }
+    ],
+    "choices": [
+      "급히",
+      "그피",
+      "그비",
+      "급이"
+    ],
+    "hint": "ㅎ은 ㄱ·ㄷ·ㅂ·ㅈ과 만나면 거센소리 ㅋ·ㅌ·ㅍ·ㅊ으로 터져요."
+  }
+]

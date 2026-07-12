@@ -1,0 +1,664 @@
+[
+  {
+    "id": "rns-001",
+    "word": "종로",
+    "answer": "종노",
+    "display": "[종노]",
+    "ruleId": "rnasal",
+    "ruleName": "ㄹ의 비음화",
+    "clause": "표준 발음법 제19항",
+    "formula": "ㅁ·ㅇ 받침 + ㄹ → ㄴ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅇ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㄹ"
+    },
+    "deduce": {
+      "question": "콧소리 받침 ㅇ 뒤에서 ㄹ은 무슨 소리로 바뀔까요?",
+      "answerJamo": "ㄴ"
+    },
+    "change": "ㄹ → ㄴ",
+    "reason": "콧소리 받침 ㅇ 뒤에서 ㄹ이 콧소리 ㄴ으로 바뀌었다.",
+    "predict": {
+      "syllables": [
+        "종",
+        "로"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㄴ",
+      "role": "cho"
+    },
+    "transferWords": [
+      {
+        "word": "대통령",
+        "answer": "대통녕",
+        "predict": {
+          "syllables": [
+            "대",
+            "통",
+            "령"
+          ],
+          "editSyllable": 2,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      },
+      {
+        "word": "음료",
+        "answer": "음뇨",
+        "predict": {
+          "syllables": [
+            "음",
+            "료"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      }
+    ],
+    "choices": [
+      "종로",
+      "종노",
+      "종도",
+      "종모"
+    ],
+    "hint": "ㅁ·ㅇ 받침 뒤에 오는 ㄹ은 콧소리 ㄴ으로 바뀌어요."
+  },
+  {
+    "id": "rns-002",
+    "word": "담력",
+    "answer": "담녁",
+    "display": "[담녁]",
+    "ruleId": "rnasal",
+    "ruleName": "ㄹ의 비음화",
+    "clause": "표준 발음법 제19항",
+    "formula": "ㅁ·ㅇ 받침 + ㄹ → ㄴ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅁ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㄹ"
+    },
+    "deduce": {
+      "question": "콧소리 받침 ㅁ 뒤에서 ㄹ은 무슨 소리로 바뀔까요?",
+      "answerJamo": "ㄴ"
+    },
+    "change": "ㄹ → ㄴ",
+    "reason": "콧소리 받침 ㅁ 뒤에서 ㄹ이 콧소리 ㄴ으로 바뀌었다.",
+    "predict": {
+      "syllables": [
+        "담",
+        "력"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㄴ",
+      "role": "cho"
+    },
+    "transferWords": [
+      {
+        "word": "침략",
+        "answer": "침냑",
+        "predict": {
+          "syllables": [
+            "침",
+            "략"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      },
+      {
+        "word": "감량",
+        "answer": "감냥",
+        "predict": {
+          "syllables": [
+            "감",
+            "량"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      }
+    ],
+    "choices": [
+      "담력",
+      "담녁",
+      "담역",
+      "담득"
+    ],
+    "hint": "ㅁ·ㅇ 받침 뒤에 오는 ㄹ은 콧소리 ㄴ으로 바뀌어요."
+  },
+  {
+    "id": "rns-003",
+    "word": "강릉",
+    "answer": "강능",
+    "display": "[강능]",
+    "ruleId": "rnasal",
+    "ruleName": "ㄹ의 비음화",
+    "clause": "표준 발음법 제19항",
+    "formula": "ㅁ·ㅇ 받침 + ㄹ → ㄴ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅇ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㄹ"
+    },
+    "deduce": {
+      "question": "콧소리 받침 ㅇ 뒤에서 ㄹ은 무슨 소리로 바뀔까요?",
+      "answerJamo": "ㄴ"
+    },
+    "change": "ㄹ → ㄴ",
+    "reason": "콧소리 받침 ㅇ 뒤에서 ㄹ이 콧소리 ㄴ으로 바뀌었다.",
+    "predict": {
+      "syllables": [
+        "강",
+        "릉"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㄴ",
+      "role": "cho"
+    },
+    "transferWords": [
+      {
+        "word": "항로",
+        "answer": "항노",
+        "predict": {
+          "syllables": [
+            "항",
+            "로"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      },
+      {
+        "word": "공룡",
+        "answer": "공뇽",
+        "predict": {
+          "syllables": [
+            "공",
+            "룡"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      }
+    ],
+    "choices": [
+      "강릉",
+      "강능",
+      "강등",
+      "강응"
+    ],
+    "hint": "ㅁ·ㅇ 받침 뒤에 오는 ㄹ은 콧소리 ㄴ으로 바뀌어요."
+  },
+  {
+    "id": "rns-004",
+    "word": "정리",
+    "answer": "정니",
+    "display": "[정니]",
+    "ruleId": "rnasal",
+    "ruleName": "ㄹ의 비음화",
+    "clause": "표준 발음법 제19항",
+    "formula": "ㅁ·ㅇ 받침 + ㄹ → ㄴ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅇ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㄹ"
+    },
+    "deduce": {
+      "question": "콧소리 받침 ㅇ 뒤에서 ㄹ은 무슨 소리로 바뀔까요?",
+      "answerJamo": "ㄴ"
+    },
+    "change": "ㄹ → ㄴ",
+    "reason": "콧소리 받침 ㅇ 뒤에서 ㄹ이 콧소리 ㄴ으로 바뀌었다.",
+    "predict": {
+      "syllables": [
+        "정",
+        "리"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㄴ",
+      "role": "cho"
+    },
+    "transferWords": [
+      {
+        "word": "종류",
+        "answer": "종뉴",
+        "predict": {
+          "syllables": [
+            "종",
+            "류"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      },
+      {
+        "word": "명령",
+        "answer": "명녕",
+        "predict": {
+          "syllables": [
+            "명",
+            "령"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      }
+    ],
+    "choices": [
+      "정리",
+      "정니",
+      "정디",
+      "정미"
+    ],
+    "hint": "ㅁ·ㅇ 받침 뒤에 오는 ㄹ은 콧소리 ㄴ으로 바뀌어요."
+  },
+  {
+    "id": "rns-005",
+    "word": "심리",
+    "answer": "심니",
+    "display": "[심니]",
+    "ruleId": "rnasal",
+    "ruleName": "ㄹ의 비음화",
+    "clause": "표준 발음법 제19항",
+    "formula": "ㅁ·ㅇ 받침 + ㄹ → ㄴ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅁ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㄹ"
+    },
+    "deduce": {
+      "question": "콧소리 받침 ㅁ 뒤에서 ㄹ은 무슨 소리로 바뀔까요?",
+      "answerJamo": "ㄴ"
+    },
+    "change": "ㄹ → ㄴ",
+    "reason": "콧소리 받침 ㅁ 뒤에서 ㄹ이 콧소리 ㄴ으로 바뀌었다.",
+    "predict": {
+      "syllables": [
+        "심",
+        "리"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㄴ",
+      "role": "cho"
+    },
+    "transferWords": [
+      {
+        "word": "음란",
+        "answer": "음난",
+        "predict": {
+          "syllables": [
+            "음",
+            "란"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      },
+      {
+        "word": "담론",
+        "answer": "담논",
+        "predict": {
+          "syllables": [
+            "담",
+            "론"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      }
+    ],
+    "choices": [
+      "심리",
+      "심니",
+      "심디",
+      "심기"
+    ],
+    "hint": "ㅁ·ㅇ 받침 뒤에 오는 ㄹ은 콧소리 ㄴ으로 바뀌어요."
+  },
+  {
+    "id": "rns-006",
+    "word": "공로",
+    "answer": "공노",
+    "display": "[공노]",
+    "ruleId": "rnasal",
+    "ruleName": "ㄹ의 비음화",
+    "clause": "표준 발음법 제19항",
+    "formula": "ㅁ·ㅇ 받침 + ㄹ → ㄴ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅇ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㄹ"
+    },
+    "deduce": {
+      "question": "콧소리 받침 ㅇ 뒤에서 ㄹ은 무슨 소리로 바뀔까요?",
+      "answerJamo": "ㄴ"
+    },
+    "change": "ㄹ → ㄴ",
+    "reason": "콧소리 받침 ㅇ 뒤에서 ㄹ이 콧소리 ㄴ으로 바뀌었다.",
+    "predict": {
+      "syllables": [
+        "공",
+        "로"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㄴ",
+      "role": "cho"
+    },
+    "transferWords": [
+      {
+        "word": "상록수",
+        "answer": "상녹수",
+        "predict": {
+          "syllables": [
+            "상",
+            "록",
+            "수"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      },
+      {
+        "word": "능력",
+        "answer": "능녁",
+        "predict": {
+          "syllables": [
+            "능",
+            "력"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      }
+    ],
+    "choices": [
+      "공로",
+      "공노",
+      "공도",
+      "공모"
+    ],
+    "hint": "ㅁ·ㅇ 받침 뒤에 오는 ㄹ은 콧소리 ㄴ으로 바뀌어요."
+  },
+  {
+    "id": "rns-007",
+    "word": "중력",
+    "answer": "중녁",
+    "display": "[중녁]",
+    "ruleId": "rnasal",
+    "ruleName": "ㄹ의 비음화",
+    "clause": "표준 발음법 제19항",
+    "formula": "ㅁ·ㅇ 받침 + ㄹ → ㄴ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅇ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㄹ"
+    },
+    "deduce": {
+      "question": "콧소리 받침 ㅇ 뒤에서 ㄹ은 무슨 소리로 바뀔까요?",
+      "answerJamo": "ㄴ"
+    },
+    "change": "ㄹ → ㄴ",
+    "reason": "콧소리 받침 ㅇ 뒤에서 ㄹ이 콧소리 ㄴ으로 바뀌었다.",
+    "predict": {
+      "syllables": [
+        "중",
+        "력"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㄴ",
+      "role": "cho"
+    },
+    "transferWords": [
+      {
+        "word": "왕릉",
+        "answer": "왕능",
+        "predict": {
+          "syllables": [
+            "왕",
+            "릉"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      },
+      {
+        "word": "양력",
+        "answer": "양녁",
+        "predict": {
+          "syllables": [
+            "양",
+            "력"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      }
+    ],
+    "choices": [
+      "중력",
+      "중녁",
+      "중격",
+      "중먹"
+    ],
+    "hint": "ㅁ·ㅇ 받침 뒤에 오는 ㄹ은 콧소리 ㄴ으로 바뀌어요."
+  },
+  {
+    "id": "rns-008",
+    "word": "함량",
+    "answer": "함냥",
+    "display": "[함냥]",
+    "ruleId": "rnasal",
+    "ruleName": "ㄹ의 비음화",
+    "clause": "표준 발음법 제19항",
+    "formula": "ㅁ·ㅇ 받침 + ㄹ → ㄴ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅁ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㄹ"
+    },
+    "deduce": {
+      "question": "콧소리 받침 ㅁ 뒤에서 ㄹ은 무슨 소리로 바뀔까요?",
+      "answerJamo": "ㄴ"
+    },
+    "change": "ㄹ → ㄴ",
+    "reason": "콧소리 받침 ㅁ 뒤에서 ㄹ이 콧소리 ㄴ으로 바뀌었다.",
+    "predict": {
+      "syllables": [
+        "함",
+        "량"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㄴ",
+      "role": "cho"
+    },
+    "transferWords": [
+      {
+        "word": "잠룡",
+        "answer": "잠뇽",
+        "predict": {
+          "syllables": [
+            "잠",
+            "룡"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      },
+      {
+        "word": "점령",
+        "answer": "점녕",
+        "predict": {
+          "syllables": [
+            "점",
+            "령"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      }
+    ],
+    "choices": [
+      "함량",
+      "함냥",
+      "함양",
+      "함향"
+    ],
+    "hint": "ㅁ·ㅇ 받침 뒤에 오는 ㄹ은 콧소리 ㄴ으로 바뀌어요."
+  },
+  {
+    "id": "rns-009",
+    "word": "생리",
+    "answer": "생니",
+    "display": "[생니]",
+    "ruleId": "rnasal",
+    "ruleName": "ㄹ의 비음화",
+    "clause": "표준 발음법 제19항",
+    "formula": "ㅁ·ㅇ 받침 + ㄹ → ㄴ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅇ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㄹ"
+    },
+    "deduce": {
+      "question": "콧소리 받침 ㅇ 뒤에서 ㄹ은 무슨 소리로 바뀔까요?",
+      "answerJamo": "ㄴ"
+    },
+    "change": "ㄹ → ㄴ",
+    "reason": "콧소리 받침 ㅇ 뒤에서 ㄹ이 콧소리 ㄴ으로 바뀌었다.",
+    "predict": {
+      "syllables": [
+        "생",
+        "리"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㄴ",
+      "role": "cho"
+    },
+    "transferWords": [
+      {
+        "word": "성령",
+        "answer": "성녕",
+        "predict": {
+          "syllables": [
+            "성",
+            "령"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      },
+      {
+        "word": "청록",
+        "answer": "청녹",
+        "predict": {
+          "syllables": [
+            "청",
+            "록"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      }
+    ],
+    "choices": [
+      "생리",
+      "생니",
+      "생기",
+      "생디"
+    ],
+    "hint": "ㅁ·ㅇ 받침 뒤에 오는 ㄹ은 콧소리 ㄴ으로 바뀌어요."
+  },
+  {
+    "id": "rns-010",
+    "word": "장롱",
+    "answer": "장농",
+    "display": "[장농]",
+    "ruleId": "rnasal",
+    "ruleName": "ㄹ의 비음화",
+    "clause": "표준 발음법 제19항",
+    "formula": "ㅁ·ㅇ 받침 + ㄹ → ㄴ",
+    "evidence": {
+      "targetSyllable": 0,
+      "targetJamo": "ㅇ",
+      "triggerSyllable": 1,
+      "triggerJamo": "ㄹ"
+    },
+    "deduce": {
+      "question": "콧소리 받침 ㅇ 뒤에서 ㄹ은 무슨 소리로 바뀔까요?",
+      "answerJamo": "ㄴ"
+    },
+    "change": "ㄹ → ㄴ",
+    "reason": "콧소리 받침 ㅇ 뒤에서 ㄹ이 콧소리 ㄴ으로 바뀌었다.",
+    "predict": {
+      "syllables": [
+        "장",
+        "롱"
+      ],
+      "editSyllable": 1,
+      "answerJamo": "ㄴ",
+      "role": "cho"
+    },
+    "transferWords": [
+      {
+        "word": "동료",
+        "answer": "동뇨",
+        "predict": {
+          "syllables": [
+            "동",
+            "료"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      },
+      {
+        "word": "명료",
+        "answer": "명뇨",
+        "predict": {
+          "syllables": [
+            "명",
+            "료"
+          ],
+          "editSyllable": 1,
+          "answerJamo": "ㄴ",
+          "role": "cho"
+        }
+      }
+    ],
+    "choices": [
+      "장롱",
+      "장농",
+      "장동",
+      "장옹"
+    ],
+    "hint": "ㅁ·ㅇ 받침 뒤에 오는 ㄹ은 콧소리 ㄴ으로 바뀌어요."
+  }
+]
